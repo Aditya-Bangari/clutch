@@ -1,0 +1,52 @@
+import type { Game } from "@clutch/agent";
+import { Crosshair, Crown, Zap, type LucideIcon } from "lucide-react";
+
+export type GameStatus = "live" | "soon" | "later";
+
+export type GameEntry = {
+  id: Game;
+  name: string;
+  status: GameStatus;
+  tagline: string;
+  /** Placeholder icon until the real hero art lands (Phase 3). */
+  icon: LucideIcon;
+  href?: `/${Game}`;
+};
+
+export const GAMES: GameEntry[] = [
+  {
+    id: "cs2",
+    name: "CS2",
+    status: "live",
+    tagline: "Swiss-stage pick'ems, team form and win probability.",
+    icon: Crosshair,
+    href: "/cs2",
+  },
+  {
+    id: "dota2",
+    name: "Dota 2",
+    status: "soon",
+    tagline: "Pick'ems for the biggest events. Coming soon.",
+    icon: Crown,
+    href: "/dota2",
+  },
+  {
+    id: "valorant",
+    name: "Valorant",
+    status: "later",
+    tagline: "VCT pick'ems.",
+    icon: Zap,
+  },
+];
+
+export const STATUS_LABEL: Record<GameStatus, string> = {
+  live: "Live",
+  soon: "Coming soon",
+  later: "Later",
+};
+
+export function getGame(id: Game): GameEntry {
+  const game = GAMES.find((g) => g.id === id);
+  if (!game) throw new Error(`Unknown game: ${id}`);
+  return game;
+}

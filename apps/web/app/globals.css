@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
+/*
+ * Theme system: every game is a skin over the same components.
+ * Base tokens live on :root; [data-game="…"] overrides them for a subtree.
+ * Adding a game = adding one block here.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0a0c10;
+  --surface: #12151c;
+  --surface-2: #181c25;
+  --border: #252a36;
+  --fg: #e9ebf1;
+  --muted: #8a92a6;
+  --accent: #e9ebf1;
+  --accent-2: #8a92a6;
+  --accent-fg: #0a0c10;
+  --radius: 10px;
+  --display: var(--font-geist-sans);
+  color-scheme: dark;
+}
+
+/* CS2 — tactical: slate, T-side orange, CT-side blue, hard edges */
+[data-game="cs2"] {
+  --bg: #0b0e13;
+  --surface: #11161e;
+  --surface-2: #17202b;
+  --border: #243142;
+  --fg: #e6ebf2;
+  --muted: #8796ab;
+  --accent: #f0a33c;
+  --accent-2: #5b9bd5;
+  --accent-fg: #14100a;
+  --radius: 2px;
+  --display: var(--font-oxanium);
+}
+
+/* Dota 2 — dark fantasy: near-black, gold, blood red, softer bevels */
+[data-game="dota2"] {
+  --bg: #0b0807;
+  --surface: #161010;
+  --surface-2: #1f1715;
+  --border: #3a2a22;
+  --fg: #efe6da;
+  --muted: #a08f7d;
+  --accent: #d1ab5c;
+  --accent-2: #b3302a;
+  --accent-fg: #160f08;
+  --radius: 6px;
+  --display: var(--font-cinzel);
+}
+
+/* Valorant — later */
+[data-game="valorant"] {
+  --accent: #ff4655;
+  --accent-2: #0fdcbe;
+  --accent-fg: #160608;
+  --radius: 0px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-fg: var(--accent-fg);
+  --radius-game: var(--radius);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--display);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Faint tactical grid, used on CS2 surfaces */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
