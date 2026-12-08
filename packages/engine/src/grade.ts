@@ -9,6 +9,8 @@ export interface LiveTeam {
   id: string;
   name: string;
   acronym: string;
+  /** ISO 3166-1 alpha-2, e.g. "FR"; null if unknown or international. */
+  country: string | null;
   /** Maps won so far (live) or final score. */
   score: number;
 }

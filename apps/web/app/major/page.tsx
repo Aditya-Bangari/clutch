@@ -63,8 +63,8 @@ async function Results() {
 
   const teamName = (id: string) =>
     allTeams.find((t) => t.id === id)?.name ?? EVENT.teamOdds.find((t) => t.teamId === id)?.name ?? id;
-  const teamTag = (id: string) =>
-    allTeams.find((t) => t.id === id)?.acronym ?? teamName(id).replace(/[^A-Za-z0-9]/g, "").slice(0, 4).toUpperCase();
+  const teamCountry = (id: string): string | null =>
+    allTeams.find((t) => t.id === id)?.country ?? EVENT.teamOdds.find((t) => t.teamId === id)?.country ?? null;
 
   // Semis aren't labelled by half in the API: find the one fed by these quarterfinals
   const semiFor = (i: number) => {
@@ -80,7 +80,8 @@ async function Results() {
       const fallbackTeams: LiveTeam[] = Object.keys(odds ?? {}).map((tid) => ({
         id: tid,
         name: teamName(tid),
-        acronym: teamTag(tid),
+        acronym: teamName(tid).slice(0, 4).toUpperCase(),
+        country: teamCountry(tid),
         score: 0,
       }));
       return { id, match: byId.get(id), odds, fallbackTeams };
@@ -88,7 +89,7 @@ async function Results() {
     semis: [semiFor(0), semiFor(1)],
     final: byId.get(BRACKET.final),
     teamName,
-    teamTag,
+    teamCountry,
   };
 
   const [clutch, founder] = graded;

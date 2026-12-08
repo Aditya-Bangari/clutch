@@ -1,11 +1,13 @@
-import type { ReactNode } from "react";
-import { Check, Lock, Trophy, X } from "lucide-react";
+import type { ComponentType, ReactNode, SVGProps } from "react";
+import * as FLAGS from "country-flag-icons/react/3x2";
+import { Check, Globe, Lock, Trophy, X } from "lucide-react";
 import type { GradedPick, GradedPicker, LiveMatch, LiveTeam, PickStatus } from "@clutch/engine";
 import { cn } from "@/lib/utils";
 
 /**
  * Pick'Em bracket in the layout players know (matchups → your picks flowing
- * right to the champion), drawn in Clutch's own style: no logos or game art.
+ * right to the champion), drawn in Clutch's own style: country flags instead
+ * of team logos, no game art.
  */
 
 export interface BracketData {
@@ -15,7 +17,8 @@ export interface BracketData {
   semis: (LiveMatch | undefined)[];
   final?: LiveMatch;
   teamName: (id: string) => string;
-  teamTag: (id: string) => string;
+  /** ISO country code for a team, or null. */
+  teamCountry: (id: string) => string | null;
 }
 
 const PICK_STYLE: Record<PickStatus, string> = {
@@ -25,22 +28,30 @@ const PICK_STYLE: Record<PickStatus, string> = {
   wrong: "border-rose-400/60 bg-rose-400/5 text-muted",
 };
 
-function Monogram({ tag, dim }: { tag: string; dim?: boolean }) {
+const FLAG = FLAGS as unknown as Record<string, ComponentType<SVGProps<SVGSVGElement> & { title?: string }>>;
+const regionName = new Intl.DisplayNames(["en"], { type: "region" });
+
+/** Country flag (SVG, rendered on the server; flag emoji don't show on Windows). */
+function Flag({ code, dim }: { code: string | null; dim?: boolean }) {
+  const Svg = code ? FLAG[code] : undefined;
+  const label = code ? (regionName.of(code) ?? code) : "International";
   return (
     <span
-      aria-hidden
+      role="img"
+      aria-label={label}
+      title={label}
       className={cn(
-        "grid h-7 w-9 shrink-0 place-items-center rounded-game border font-display text-[10px] font-bold tracking-wider",
-        dim ? "border-line text-muted" : "border-accent/50 bg-accent/10 text-accent",
+        "grid h-5 w-[30px] shrink-0 place-items-center overflow-hidden rounded-[3px] ring-1 ring-white/15",
+        dim && "opacity-40 grayscale",
       )}
     >
-      {tag.slice(0, 4)}
+      {Svg ? <Svg aria-hidden className="h-full w-full" /> : <Globe className="h-4 w-4 text-muted" aria-hidden />}
     </span>
   );
 }
 
 /** Solid box: a real team in a real matchup. */
-function TeamBox({ team, match, odds, tag }: { team: LiveTeam; match?: LiveMatch; odds?: number; tag: string }) {
+function TeamBox({ team, match, odds }: { team: LiveTeam; match?: LiveMatch; odds?: number }) {
   const lost = match?.status === "finished" && match.winnerId !== team.id;
   const won = match?.status === "finished" && match.winnerId === team.id;
   return (
@@ -50,7 +61,7 @@ function TeamBox({ team, match, odds, tag }: { team: LiveTeam; match?: LiveMatch
         lost && "opacity-50",
       )}
     >
-      <Monogram tag={tag} dim={lost} />
+      <Flag code={team.country} dim={lost} />
       <span className={cn("flex-1 truncate text-sm", won && "font-semibold")}>{team.name}</span>
       {odds !== undefined && (
         <span className="font-mono text-[11px] text-muted tabular-nums" title="Clutch's locked win probability">
@@ -79,7 +90,7 @@ function PickBox({ pick, data, actualWinner }: { pick?: GradedPick; data: Bracke
         )}
         title={pick.status}
       >
-        <Monogram tag={data.teamTag(pick.teamId)} dim={pick.status === "wrong"} />
+        <Flag code={data.teamCountry(pick.teamId)} dim={pick.status === "wrong"} />
         <span className={cn("flex-1 truncate text-sm", pick.status === "wrong" && "line-through")}>
           {data.teamName(pick.teamId)}
         </span>
@@ -128,8 +139,8 @@ export function Bracket({ picker, data }: { picker: GradedPicker; data: BracketD
     const teams = q.match?.teams.length ? q.match.teams : q.fallbackTeams;
     return (
       <Join
-        top={<TeamBox team={teams[0]!} match={q.match} odds={q.odds?.[teams[0]!.id]} tag={data.teamTag(teams[0]!.id)} />}
-        bottom={<TeamBox team={teams[1]!} match={q.match} odds={q.odds?.[teams[1]!.id]} tag={data.teamTag(teams[1]!.id)} />}
+        top={<TeamBox team={teams[0]!} match={q.match} odds={q.odds?.[teams[0]!.id]} />}
+        bottom={<TeamBox team={teams[1]!} match={q.match} odds={q.odds?.[teams[1]!.id]} />}
         out={<PickBox pick={qfPick(q.id)} data={data} actualWinner={q.match?.winnerId} />}
       />
     );

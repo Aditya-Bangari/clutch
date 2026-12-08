@@ -18,6 +18,7 @@ export function toLiveMatch(raw: RawMatch): LiveMatch {
       id: psId(t.id),
       name: t.name,
       acronym: t.acronym ?? t.name.slice(0, 4).toUpperCase(),
+      country: t.location && /^[A-Z]{2}$/.test(t.location) ? t.location : null,
       score: raw.results.find((r) => r.team_id === t.id)?.score ?? 0,
     }));
   return {

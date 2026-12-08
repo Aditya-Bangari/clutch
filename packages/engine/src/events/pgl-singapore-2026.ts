@@ -80,14 +80,14 @@ export const PGL_SINGAPORE_2026 = {
   } as Record<string, Record<string, number>>,
   /** Locked Monte Carlo (50k runs, Bo5 final): P(reach semis, final, win). */
   teamOdds: [
-    { teamId: T.FURIA, name: "FURIA", reach: [0.63, 0.39, 0.29] },
-    { teamId: T.VITALITY, name: "Vitality", reach: [0.64, 0.3, 0.2] },
-    { teamId: T.FUT, name: "FUT Esports", reach: [0.55, 0.35, 0.14] },
-    { teamId: T.SPIRIT, name: "Spirit", reach: [0.37, 0.18, 0.11] },
-    { teamId: T.NAVI, name: "Natus Vincere", reach: [0.45, 0.27, 0.1] },
-    { teamId: T.THE_ONE, name: "THE ONE", reach: [0.37, 0.13, 0.06] },
-    { teamId: T.NIP, name: "NIP", reach: [0.53, 0.21, 0.05] },
-    { teamId: T.G2, name: "G2", reach: [0.47, 0.17, 0.04] },
+    { teamId: T.FURIA, name: "FURIA", country: "BR", reach: [0.63, 0.39, 0.29] },
+    { teamId: T.VITALITY, name: "Vitality", country: "FR", reach: [0.64, 0.3, 0.2] },
+    { teamId: T.FUT, name: "FUT Esports", country: "TR", reach: [0.55, 0.35, 0.14] },
+    { teamId: T.SPIRIT, name: "Spirit", country: "RU", reach: [0.37, 0.18, 0.11] },
+    { teamId: T.NAVI, name: "Natus Vincere", country: "UA", reach: [0.45, 0.27, 0.1] },
+    { teamId: T.THE_ONE, name: "THE ONE", country: "RU", reach: [0.37, 0.13, 0.06] },
+    { teamId: T.NIP, name: "NIP", country: "SE", reach: [0.53, 0.21, 0.05] },
+    { teamId: T.G2, name: "G2", country: "DE", reach: [0.47, 0.17, 0.04] },
   ],
   /** Stage 3 (main stage) replay, pre-stage data only. */
   mainStageReplay: { correct: 4, of: 10, need: 5 },

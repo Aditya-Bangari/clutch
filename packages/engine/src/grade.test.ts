@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { gradePicker, type LiveMatch, type Picker } from "./grade";
 
-const team = (id: string, score = 0) => ({ id, name: id, acronym: id, score });
+const team = (id: string, score = 0) => ({ id, name: id, acronym: id, country: null, score });
 const m = (id: string, a: string, b: string, status: LiveMatch["status"], winnerId: string | null = null): LiveMatch => ({
   id,
   name: id,
