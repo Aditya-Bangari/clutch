@@ -54,7 +54,7 @@ export function Chat({ suggestions }: { suggestions: string[] }) {
       <section className="flex flex-1 flex-col gap-4 pb-36 pt-8">
         {messages.length === 0 && (
           <div className="mt-6">
-            <h1 className="font-display text-3xl font-bold tracking-wide">What are we scouting?</h1>
+            <h1 className="font-title text-3xl font-bold tracking-wide">What are we scouting?</h1>
             <p className="mt-2 text-sm text-muted">
               Ask about upcoming matches, teams and form. Pick&apos;Em builder lands soon.
             </p>

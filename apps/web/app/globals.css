@@ -16,7 +16,10 @@
   --accent-2: #8a92a6;
   --accent-fg: #0a0c10;
   --radius: 10px;
-  --display: var(--font-geist-sans);
+  /* Type system (founder pick 2026-12-08): Oxanium page titles, Chakra Petch
+     display + numbers, Inter body, JetBrains Mono labels */
+  --title: var(--font-oxanium);
+  --display: var(--font-chakra);
   color-scheme: dark;
 }
 
@@ -32,7 +35,8 @@
   --accent-2: #5b9bd5;
   --accent-fg: #14100a;
   --radius: 2px;
-  --display: var(--font-oxanium);
+  --title: var(--font-oxanium);
+  --display: var(--font-chakra);
 }
 
 /* Dota 2 — dark fantasy: near-black, gold, blood red, softer bevels */
@@ -47,6 +51,7 @@
   --accent-2: #b3302a;
   --accent-fg: #160f08;
   --radius: 6px;
+  --title: var(--font-cinzel);
   --display: var(--font-cinzel);
 }
 
@@ -69,8 +74,9 @@
   --color-accent-2: var(--accent-2);
   --color-accent-fg: var(--accent-fg);
   --radius-game: var(--radius);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jbmono);
+  --font-title: var(--title);
   --font-display: var(--display);
   --font-stat: var(--font-chakra);
   --animate-marquee: marquee var(--duration) infinite linear;

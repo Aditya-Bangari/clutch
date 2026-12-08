@@ -39,7 +39,7 @@ export default function MajorPage() {
         </Link>
         <header className="mt-6">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted">Pick&apos;Em challenge · Beat the AI</p>
-          <h1 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">{EVENT.name}</h1>
+          <h1 className="mt-2 font-title text-4xl font-bold tracking-tight sm:text-5xl">{EVENT.name}</h1>
           <p className="mt-3 max-w-2xl text-muted">
             {EVENT.stage}: the founder&apos;s in-game picks vs Clutch&apos;s engine, both locked before the first
             quarterfinal.

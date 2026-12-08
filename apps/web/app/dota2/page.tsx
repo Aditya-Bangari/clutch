@@ -13,7 +13,7 @@ export default function Dota2Page() {
         <div className="grid h-20 w-20 place-items-center rounded-game border border-accent/40 bg-surface text-accent">
           <Crown className="h-10 w-10" strokeWidth={1.5} aria-hidden />
         </div>
-        <h1 className="mt-8 font-display text-4xl font-bold tracking-wide">The Dota scout is coming</h1>
+        <h1 className="mt-8 font-title text-4xl font-bold tracking-wide">The Dota scout is coming</h1>
         <p className="mt-4 max-w-md text-muted">
           Pick&apos;ems and predictions for the biggest Dota 2 events. We&apos;re polishing CS2 first, then
           Dota lands, in time for the big summer event.
