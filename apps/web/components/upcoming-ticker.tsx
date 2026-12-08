@@ -3,12 +3,12 @@ import { cacheLife } from "next/cache";
 import { Marquee } from "@/components/ui/marquee";
 
 /**
- * Cached for a few minutes on the server: one PandaScore request serves
+ * Cached for an hour on the server: one PandaScore request per hour serves
  * every visitor (free plan: 1,000 requests/hour).
  */
 async function getTickerMatches(): Promise<UpcomingMatchesResult | null> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("hours"); // ≤1 PandaScore request per hour
   try {
     return await runGetUpcomingMatches(createDataSource(), { game: "cs2", days: 3, limit: 14 });
   } catch {
