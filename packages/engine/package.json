@@ -11,7 +11,8 @@
     "backtest": "tsx scripts/backtest.ts",
     "major": "tsx scripts/major.ts",
     "tier-k": "tsx scripts/tier-k.ts",
-    "calibrate": "tsx scripts/calibrate.ts"
+    "calibrate": "tsx scripts/calibrate.ts",
+    "shadow": "tsx scripts/shadow.ts"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

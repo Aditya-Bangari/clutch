@@ -64,3 +64,38 @@ Next ideas, each judged only by whether it beats the held-out test:
 - Roster-change resets
 - Recency weighting
 - Shrinking predictions toward 50% for cross-pool matchups
+
+---
+
+# Engine fix experiments (2026-12-08)
+
+**Goal:** fix the two failure modes from the Stage 3 replay: regional-pool inflation (Nemiga) and slow reaction to tier-1 form (G2).
+
+**Protocol, fixed before any results:**
+- Fit and select on the tune window, by S/A-tier log loss.
+- Accept only if the held-out test improves on S/A *and* is not worse overall.
+- The Stage 3 replay is a sanity check only.
+- 95% paired-bootstrap intervals tell real gains from noise.
+
+Scripts: `pnpm --filter @clutch/engine tier-k`, `calibrate`, `shadow` (`CLUTCH_HISTORY=cs2-history-24m.json` for 24 months).
+
+| Idea | Result | Verdict |
+|---|---|---|
+| Tier-weighted K (damp low tiers, boost S/A) | The best configs all chose flat weights | ❌ Rejected |
+| Momentum (30-day rating change) | Weight comes out ≈0 or negative: Elo already *over*-reacts to recent results | ❌ Rejected: "react faster to form" was the wrong fix |
+| Tier exposure (share of last 20 series at S/A) | Weight consistently positive (0.2–0.6) in every fit, on both 12 and 24 months: pool inflation is real | ⏸ Shadow model |
+
+**Tier exposure on 24 months** (29,111 series; held-out test: 7,167 series, 475 at S/A):
+
+| | Test S/A log loss | Test overall | Stage 3 replay |
+|---|---|---|---|
+| Plain Elo | 0.6558 | 0.6385 | 4/10, series log loss 0.668 |
+| + exposure (elo 0.75, exposure 0.49) | **0.6533** | 0.6390 | **5/10**, series log loss **0.641** |
+
+It **fails the protocol by a hair**: better on S/A, 0.0005 worse overall, and both differences are inside the noise interval. On the Major main stage it fixes exactly the Nemiga case.
+
+**Decision:** the default stays plain Elo. The exposure model runs as a **shadow**: both models predict every big match going forward, and we promote the shadow only if it keeps winning on S/A matches it has never seen. The first shadow test is the PGL playoffs (see MAJOR-SINGAPORE-2026.md).
+
+**Side finding (post-hoc, not adopted):** plain temperature scaling (elo weight ≈0.95, i.e. slightly less confident) was a small but statistically clear gain on test. It wasn't the pre-registered pick, so we'll check it on forward data before adopting it.
+
+**Real bottleneck: big-event data.** Doubling history improved everything. Default fetch should move to 24 months.

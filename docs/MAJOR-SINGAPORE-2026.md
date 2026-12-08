@@ -80,3 +80,17 @@ Odds under the model of hitting each coin goal:
 - ≥2 correct quarterfinals: founder 78%, Clutch 80%.
 - ≥1 correct semifinal: founder 56%, Clutch 60%.
 - Grand final (FURIA): 29% for both.
+
+## Shadow model (recorded 2026-12-08, before QF1, not part of the locked picks)
+
+This is a forward test of the tier-exposure model (see BACKTEST.md, "Engine fix experiments"), trained on 24 months of history.
+
+| Quarterfinal | Plain Elo (24m) | Shadow: + exposure |
+|---|---|---|
+| FURIA vs Spirit | FURIA 63% | FURIA 59% |
+| THE ONE vs Vitality | Vitality 72% | Vitality 67% |
+| G2 vs NIP | NIP 51% | **G2 53%** ← flips |
+| FUT vs NAVI | FUT 55% | FUT 55% |
+
+Champion: plain FURIA 29% / Vitality 24%; shadow FURIA 25% / Vitality 21%.
+After the playoffs, compare log loss on these 7 series. That's too few to decide anything on its own, but it's the start of the forward record.
