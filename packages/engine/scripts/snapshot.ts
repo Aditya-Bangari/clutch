@@ -29,7 +29,7 @@ import {
 import { loadHistory, STAGE3 } from "./lib/data";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const COUNTRY: Record<string, string> = {}; // filled from the /major tournament data when available
+const COUNTRY: Record<string, string> = {};
 
 const data = loadHistory();
 const stage = data.matches.filter((m) => m.tournamentId === STAGE3).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
@@ -50,10 +50,11 @@ for (const m of stage) {
 }
 const results = Object.fromEntries([...wl].map(([t, [w, l]]) => [t, `${w}-${l}` as Record3]));
 
-// Countries: PandaScore team location, from the 24-month cache isn't stored, so use known values for this event
+// Team countries (PandaScore team location, fetched once for this stage; public facts)
 Object.assign(COUNTRY, {
-  "ps-3455": "FR", "ps-124530": "BR", "ps-124523": "RU", "ps-3216": "UA", "ps-3218": "SE", "ps-3210": "DE",
-  "ps-136955": "TR", "ps-139563": "RU",
+  "ps-124522": "BY", "ps-130564": "SA", "ps-126452": "US", "ps-3240": "DE", "ps-136955": "TR", "ps-124523": "RU",
+  "ps-3209": "DK", "ps-133708": "BR", "ps-3216": "UA", "ps-3455": "FR", "ps-3210": "DE", "ps-131505": "RU",
+  "ps-139563": "RU", "ps-124530": "BR", "ps-3218": "SE",
 });
 
 const snapshot: SwissEventSnapshot = {

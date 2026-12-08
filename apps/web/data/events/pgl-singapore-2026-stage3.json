@@ -3,7 +3,7 @@
  "name": "PGL Major Singapore 2026",
  "stage": "Stage 3 (replay)",
  "startsAt": "2026-12-02T04:05:23Z",
- "generatedAt": "2026-12-08T11:06:33.171Z",
+ "generatedAt": "2026-12-08T11:07:50.841Z",
  "model": "Plain Elo, trained on 24 months of CS2 series before the stage (Source: PandaScore)",
  "teams": [
   {
@@ -14,22 +14,22 @@
   {
    "id": "ps-124522",
    "name": "Nemiga",
-   "country": null
+   "country": "BY"
   },
   {
    "id": "ps-130564",
    "name": "Team Falcons",
-   "country": null
+   "country": "SA"
   },
   {
    "id": "ps-126452",
    "name": "100 Thieves",
-   "country": null
+   "country": "US"
   },
   {
    "id": "ps-3240",
    "name": "MOUZ",
-   "country": null
+   "country": "DE"
   },
   {
    "id": "ps-136955",
@@ -44,12 +44,12 @@
   {
    "id": "ps-3209",
    "name": "Astralis",
-   "country": null
+   "country": "DK"
   },
   {
    "id": "ps-133708",
    "name": "Legacy",
-   "country": null
+   "country": "BR"
   },
   {
    "id": "ps-3216",
@@ -69,7 +69,7 @@
   {
    "id": "ps-131505",
    "name": "Aurora Gaming",
-   "country": null
+   "country": "RU"
   },
   {
    "id": "ps-139563",

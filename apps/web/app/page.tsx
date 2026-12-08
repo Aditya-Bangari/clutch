@@ -32,6 +32,12 @@ export default function Home() {
           >
             Live test: Founder vs Clutch at the PGL Major <span aria-hidden>→</span>
           </Link>
+          <Link
+            href="/builder"
+            className="mt-2 inline-flex items-center gap-1.5 text-sm text-fg underline decoration-line underline-offset-4 hover:decoration-fg"
+          >
+            Try the Pick&apos;Em Builder (Stage 3 replay) <span aria-hidden>→</span>
+          </Link>
         </header>
 
         <Suspense fallback={null}>

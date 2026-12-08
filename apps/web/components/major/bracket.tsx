@@ -1,6 +1,6 @@
-import type { ComponentType, ReactNode, SVGProps } from "react";
-import * as FLAGS from "country-flag-icons/react/3x2";
-import { Check, Globe, Lock, Trophy, X } from "lucide-react";
+import type { ReactNode } from "react";
+import { Check, Lock, Trophy, X } from "lucide-react";
+import { Flag } from "@/components/flag";
 import type { GradedPick, GradedPicker, LiveMatch, LiveTeam, PickStatus } from "@clutch/engine";
 import { cn } from "@/lib/utils";
 
@@ -27,28 +27,6 @@ const PICK_STYLE: Record<PickStatus, string> = {
   correct: "border-emerald-400/70 bg-emerald-400/10 text-fg",
   wrong: "border-rose-400/60 bg-rose-400/5 text-muted",
 };
-
-const FLAG = FLAGS as unknown as Record<string, ComponentType<SVGProps<SVGSVGElement> & { title?: string }>>;
-const regionName = new Intl.DisplayNames(["en"], { type: "region" });
-
-/** Country flag (SVG, rendered on the server; flag emoji don't show on Windows). */
-function Flag({ code, dim }: { code: string | null; dim?: boolean }) {
-  const Svg = code ? FLAG[code] : undefined;
-  const label = code ? (regionName.of(code) ?? code) : "International";
-  return (
-    <span
-      role="img"
-      aria-label={label}
-      title={label}
-      className={cn(
-        "grid h-5 w-[30px] shrink-0 place-items-center overflow-hidden rounded-[3px] ring-1 ring-white/15",
-        dim && "opacity-40 grayscale",
-      )}
-    >
-      {Svg ? <Svg aria-hidden className="h-full w-full" /> : <Globe className="h-4 w-4 text-muted" aria-hidden />}
-    </span>
-  );
-}
 
 /** Solid box: a real team in a real matchup. */
 function TeamBox({ team, match, odds }: { team: LiveTeam; match?: LiveMatch; odds?: number }) {
