@@ -113,7 +113,7 @@ async function Results() {
             <span className={cn("font-display text-lg font-bold", lead?.id === g.id ? "text-accent" : "text-fg")}>
               {g.label}
             </span>
-            <span className="font-display text-4xl font-bold tabular-nums">{g.correct}</span>
+            <span className="font-stat text-4xl font-bold tabular-nums">{g.correct}</span>
           </div>
         )).reduce<React.ReactNode[]>((acc, el, i) => (i ? [...acc, <span key="dash" className="text-2xl text-muted">–</span>, el] : [el]), [])}
       </div>
@@ -175,7 +175,7 @@ async function Results() {
         </div>
         <div className="rounded-game border border-line bg-surface p-4 text-sm">
           <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-muted">Main stage replay</h2>
-          <p className="mt-3 font-display text-3xl font-bold">
+          <p className="mt-3 font-stat text-3xl font-bold tabular-nums">
             {EVENT.mainStageReplay.correct}/{EVENT.mainStageReplay.of}
           </p>
           <p className="mt-1 text-muted">

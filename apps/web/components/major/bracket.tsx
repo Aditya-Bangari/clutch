@@ -164,7 +164,7 @@ export function Goals({ picker }: { picker: GradedPicker }) {
           <Trophy className="h-5 w-5 text-accent" aria-hidden />
         </div>
         <div>
-          <p className="font-display text-2xl font-bold tabular-nums">
+          <p className="font-stat text-2xl font-bold tabular-nums">
             {picker.correct}
             <span className="text-sm font-normal text-muted"> correct</span>
           </p>

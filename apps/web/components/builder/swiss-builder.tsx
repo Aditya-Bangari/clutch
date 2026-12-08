@@ -120,7 +120,7 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
             <h2 className="font-mono text-[10px] uppercase tracking-widest text-muted">Replay</h2>
             {revealed ? (
               <div className="mt-3">
-                <p className="font-display text-3xl font-bold tabular-nums">{actual}/10</p>
+                <p className="font-stat text-3xl font-bold tabular-nums">{actual}/10</p>
                 <p className="text-sm text-muted">Clutch AI scored {aiActual}/10 on this stage.</p>
                 <button onClick={() => setRevealed(false)} className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden /> Hide results
@@ -257,7 +257,7 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
     <div className="flex items-baseline justify-between gap-2">
       <dt className="text-sm text-muted">{label}</dt>
       <dd className="text-right">
-        <span className="font-display text-xl font-bold tabular-nums">{value}</span>
+        <span className="font-stat text-xl font-bold tabular-nums">{value}</span>
         {note && <span className="block text-[11px] text-muted">{note}</span>}
       </dd>
     </div>
