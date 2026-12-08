@@ -12,12 +12,16 @@ import {
   type LiveMatch,
   type PickStatus,
 } from "@clutch/engine";
+import { AutoRefresh } from "@/components/auto-refresh";
 import { Footer } from "@/components/footer";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: `${EVENT.name} · Founder vs Clutch` };
 
-/** One PandaScore request, shared by every visitor for 30s (free plan: 1,000/h). */
+/**
+ * One PandaScore request, shared by every visitor and tab for 30s: at most
+ * ~120 requests/hour even if the page is open all day (free plan: 1,000/h).
+ */
 async function getMatches(): Promise<LiveMatch[] | null> {
   "use cache";
   cacheLife({ stale: 30, revalidate: 30, expire: 3600 });
@@ -88,7 +92,8 @@ async function Results() {
           {live ? (
             <>
               <span className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-accent align-middle motion-reduce:animate-none" />
-              Updates every 30s
+              Live · refreshes every 30s
+              <AutoRefresh seconds={30} />
             </>
           ) : (
             "Live results unavailable — showing locked picks"
