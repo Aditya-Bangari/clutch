@@ -13,3 +13,6 @@ coverage
 assets/3d/**/renders/
 assets/3d/**/*.blend
 assets/3d/**/*.blend1
+
+# Local data caches (PandaScore data must not be redistributed)
+.cache/

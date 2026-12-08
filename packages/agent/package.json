@@ -8,12 +8,14 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "smoke:pandascore": "vitest run --mode smoke pandascore.smoke --silent=false"
+    "smoke:pandascore": "vitest run --mode smoke pandascore.smoke --silent=false",
+    "fetch:history": "tsx scripts/fetch-history.ts"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
     "typescript": "^5",
-    "vitest": "^4"
+    "vitest": "^4",
+    "tsx": "^4"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.115",
