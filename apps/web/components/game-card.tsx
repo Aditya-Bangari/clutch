@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { BorderBeam } from "@/components/ui/border-beam";
 import { STATUS_LABEL, type GameEntry } from "@/lib/games";
 
 /**
@@ -27,6 +28,17 @@ export function GameCard({ game, featured = false }: { game: GameEntry; featured
         className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-25 blur-3xl transition group-hover:opacity-40"
         style={{ background: "var(--accent)" }}
       />
+      {featured && isLive && (
+        // Light running around the live card (Magic UI Border Beam); hidden for reduced motion
+        <BorderBeam
+          size={140}
+          duration={9}
+          borderWidth={1.5}
+          colorFrom="var(--accent)"
+          colorTo="var(--accent-2)"
+          className="motion-reduce:hidden"
+        />
+      )}
       {featured && game.hero && (
         <Image
           src={game.hero.src}
