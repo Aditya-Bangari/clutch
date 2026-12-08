@@ -3,6 +3,7 @@
 import type { ClutchUIMessage } from "@clutch/agent";
 import { useChat } from "@ai-sdk/react";
 import { useState } from "react";
+import { describeChatError } from "@/lib/chat-error";
 
 const SUGGESTIONS = [
   "What CS2 matches are coming up?",
@@ -14,6 +15,7 @@ export default function ChatPage() {
   const [input, setInput] = useState("");
   const { messages, sendMessage, status, error, regenerate } = useChat<ClutchUIMessage>();
   const busy = status === "submitted" || status === "streaming";
+  const errorInfo = error ? describeChatError(error) : null;
 
   function send(text: string) {
     if (!text.trim() || busy) return;
@@ -97,10 +99,14 @@ export default function ChatPage() {
 
         {status === "submitted" && <div className="text-sm text-zinc-500">Scouting…</div>}
 
-        {error && (
-          <div className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
-            Something went wrong.{" "}
-            <button className="underline" onClick={() => regenerate()}>
+        {errorInfo && (
+          <div
+            role="alert"
+            className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300"
+          >
+            <p className="font-medium">{errorInfo.title}</p>
+            {errorInfo.detail && <p className="mt-1 opacity-80">{errorInfo.detail}</p>}
+            <button className="mt-2 underline" onClick={() => regenerate()}>
               Retry
             </button>
           </div>

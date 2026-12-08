@@ -7,7 +7,10 @@ const agent = createClutchAgent(new SeedDataSource());
 export async function POST(request: Request) {
   if (!process.env.ANTHROPIC_API_KEY) {
     return Response.json(
-      { error: "ANTHROPIC_API_KEY is not set. Add it to apps/web/.env.local." },
+      {
+        code: "missing_api_key",
+        error: "ANTHROPIC_API_KEY is not set. Add it to apps/web/.env.local.",
+      },
       { status: 503 },
     );
   }
