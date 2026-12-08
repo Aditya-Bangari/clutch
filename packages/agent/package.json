@@ -1,0 +1,22 @@
+{
+  "name": "@clutch/agent",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5",
+    "vitest": "^4"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.115",
+    "ai": "^7.1.1",
+    "zod": "^4.6.7"
+  }
+}
