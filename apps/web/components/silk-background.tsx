@@ -44,7 +44,7 @@ export function SilkBackground({
   useEffect(() => {
     const canvas = ref.current;
     const gl = canvas?.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
-    if (!canvas || !gl) return;
+    if (!canvas || !gl || gl.isContextLost()) return;
 
     const compile = (type: number, src: string) => {
       const s = gl.createShader(type)!;
@@ -63,7 +63,8 @@ export function SilkBackground({
     gl.useProgram(prog);
 
     // One triangle that covers the screen
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, "a");
     gl.enableVertexAttribArray(loc);
@@ -128,7 +129,14 @@ export function SilkBackground({
       io.disconnect();
       document.removeEventListener("visibilitychange", update);
       reduceMotion.removeEventListener("change", update);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      // Free our GPU objects but keep the context alive: a canvas has exactly
+      // one WebGL context, and losing it here would leave the canvas dead
+      // (grey) when React mounts the component again (Strict Mode in dev,
+      // palette change, fast refresh).
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(prog);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
     };
   }, [palette]);
 
