@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { STATUS_LABEL, type GameEntry } from "@/lib/games";
@@ -17,7 +18,7 @@ export function GameCard({ game, featured = false }: { game: GameEntry; featured
       className={[
         "group relative flex h-full flex-col overflow-hidden rounded-game border border-line bg-surface p-6 transition",
         clickable ? "hover:-translate-y-0.5 hover:border-accent" : "opacity-60",
-        featured ? "min-h-80" : "min-h-64",
+        featured ? "min-h-96" : "min-h-64",
       ].join(" ")}
     >
       {/* theme texture + accent glow */}
@@ -26,8 +27,17 @@ export function GameCard({ game, featured = false }: { game: GameEntry; featured
         className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-25 blur-3xl transition group-hover:opacity-40"
         style={{ background: "var(--accent)" }}
       />
-      {featured && (
-        // Placeholder hero until the real art lands (Phase 3)
+      {featured && game.hero && (
+        <Image
+          src={game.hero.src}
+          alt={game.hero.alt}
+          preload
+          sizes="(min-width: 768px) 560px, 90vw"
+          className="pointer-events-none absolute right-[4%] top-24 w-[80%] -rotate-3 drop-shadow-[0_24px_40px_rgba(0,0,0,0.6)] transition duration-500 group-hover:-translate-y-1 group-hover:-rotate-1 group-hover:scale-[1.03] max-md:right-[2%] max-md:top-20 max-md:w-[96%]"
+        />
+      )}
+      {featured && !game.hero && (
+        // Placeholder until the game has hero art
         <Icon
           aria-hidden
           strokeWidth={0.6}
