@@ -1,7 +1,7 @@
 /**
  * Download finished CS2 matches from PandaScore for the Elo engine.
  *
- *   pnpm --filter @clutch/agent fetch:history [months=12]
+ *   pnpm --filter @clutch/agent fetch:history [months=12] [file=cs2-history.json]
  *
  * Writes .cache/pandascore/cs2-history.json at the repo root (git-ignored:
  * PandaScore data is display-only and must not be redistributed).
@@ -79,7 +79,7 @@ for (let page = 1; ; page++) {
   await sleep(1100); // free plan burst limit: 60/min
 }
 
-const out = resolve(ROOT, ".cache/pandascore/cs2-history.json");
+const out = resolve(ROOT, ".cache/pandascore", process.argv[3] ?? "cs2-history.json");
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(
   out,

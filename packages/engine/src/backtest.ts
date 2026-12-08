@@ -1,3 +1,4 @@
+import type { Predictor } from "./calibrated";
 import { byTime, EloModel, type EloConfig, type RatedMatch, type Tier } from "./elo";
 
 /**
@@ -70,8 +71,8 @@ export function calibration(scored: readonly Scored[]): CalibrationBucket[] {
     }));
 }
 
-export interface WalkForwardResult {
-  model: EloModel;
+export interface WalkForwardResult<M extends Predictor = EloModel> {
+  model: M;
   /** Predictions for matches inside the evaluation window. */
   scored: Scored[];
 }
@@ -86,7 +87,16 @@ export function walkForward(
   evalFrom: string,
   evalTo = "9999",
 ): WalkForwardResult {
-  const model = new EloModel(config);
+  return walkForwardModel(matches, new EloModel(config), evalFrom, evalTo);
+}
+
+/** Same, for any predictor (e.g. CalibratedElo). */
+export function walkForwardModel<M extends Predictor>(
+  matches: readonly RatedMatch[],
+  model: M,
+  evalFrom: string,
+  evalTo = "9999",
+): WalkForwardResult<M> {
   const scored: Scored[] = [];
   // Compare instants, not strings: "…00.000Z" < "…00Z" as text.
   const fromMs = Date.parse(evalFrom);

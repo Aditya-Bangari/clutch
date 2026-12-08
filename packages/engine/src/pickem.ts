@@ -1,4 +1,8 @@
-import type { EloModel, Tier } from "./elo";
+import type { Predictor } from "./calibrated";
+import type { Tier } from "./elo";
+
+/** Plain Elo or the calibrated model: anything that predicts a series. */
+type Model = Pick<Predictor, "predict">;
 
 /**
  * Monte Carlo for Pick'Em formats. Uses the Elo model's series probabilities;
@@ -48,7 +52,7 @@ function binom(n: number, k: number): number {
  * Engine probabilities are learned mostly from Bo3s; rescale to the series
  * length actually played (a Bo5 favours the favourite more, a Bo1 less).
  */
-export function pSeries(model: EloModel, a: string, b: string, at: string, bestOf: number, tier: Tier = "s"): number {
+export function pSeries(model: Model, a: string, b: string, at: string, bestOf: number, tier: Tier = "s"): number {
   const p = model.predict(a, b, at, tier).pA;
   return bestOf === 3 ? p : seriesProb(mapProbFromBo3(p), bestOf);
 }
@@ -72,7 +76,7 @@ export interface SwissOdds {
  * avoiding rematches where possible (an approximation of Buchholz seeding).
  */
 export function simulateSwiss(
-  model: EloModel,
+  model: Model,
   round1: readonly [string, string][],
   at: string,
   opts: { runs?: number; seed?: number; bestOf?: (wins: number, losses: number) => number } = {},
@@ -180,7 +184,7 @@ export interface BracketOdds {
  * QF[0]/QF[1] meet in SF1, QF[2]/QF[3] in SF2.
  */
 export function simulateBracket(
-  model: EloModel,
+  model: Model,
   quarters: readonly [string, string][],
   at: string,
   opts: { runs?: number; seed?: number; finalBestOf?: number } = {},

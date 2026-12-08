@@ -42,7 +42,15 @@ export interface EloConfig {
   regressPerMonth: number;
   /** Below this many rated series, a team's rating is "provisional". */
   provisionalGames: number;
+  /**
+   * K multiplier by event tier. Below 1 for low tiers stops teams that farm
+   * regional cups from inflating; above 1 for S/A makes ratings react faster
+   * to tier-1 form. All 1 = plain Elo.
+   */
+  tierK: Record<Tier, number>;
 }
+
+export const FLAT_TIER_K: Record<Tier, number> = { s: 1, a: 1, b: 1, c: 1, d: 1, unranked: 1 };
 
 export const BASE_RATING = 1500;
 
@@ -57,6 +65,7 @@ export const DEFAULT_ELO: EloConfig = {
   tierStart: { s: 400, a: 250, b: 120, c: 0, d: -80, unranked: -150 },
   regressPerMonth: 0,
   provisionalGames: 5,
+  tierK: FLAT_TIER_K,
 };
 
 export interface TeamRating {
@@ -86,10 +95,59 @@ export function expectedScore(ratingA: number, ratingB: number): number {
 
 const MONTH_MS = 30 * 86_400_000;
 
+/** Extra signals for the calibration layer, measured before a match. */
+export interface MatchFeatures {
+  /** Elo difference on the logit scale (plain Elo predicts sigmoid(this)). */
+  eloLogit: number;
+  /** Share of A's last 20 series at S/A tier minus B's (−1..1). */
+  exposure: number;
+  /** A's 30-day rating change minus B's, in hundreds of points. */
+  momentum: number;
+}
+
+const EXPOSURE_WINDOW = 20;
+const MOMENTUM_MS = 30 * 86_400_000;
+const LN10_400 = Math.LN10 / 400;
+
 export class EloModel {
   private readonly teams = new Map<string, TeamRating>();
+  /** Tiers of each team's recent series (newest last). */
+  private readonly recentTiers = new Map<string, Tier[]>();
+  /** Rating after each update: [time ms, rating]. */
+  private readonly history = new Map<string, [number, number][]>();
 
   constructor(readonly config: EloConfig = DEFAULT_ELO) {}
+
+  private exposure(teamId: string): number {
+    const tiers = this.recentTiers.get(teamId);
+    if (!tiers?.length) return 0;
+    return tiers.filter((t) => t === "s" || t === "a").length / tiers.length;
+  }
+
+  /** Rating change over the last 30 days before `atMs` (0 if no history). */
+  private momentum(teamId: string, atMs: number, now: number): number {
+    const h = this.history.get(teamId);
+    if (!h?.length) return 0;
+    const cutoff = atMs - MOMENTUM_MS;
+    let then = h[0]![1];
+    for (const [t, r] of h) {
+      if (t > cutoff) break;
+      then = r;
+    }
+    return now - then;
+  }
+
+  /** Signals for A vs B at time `at` (read-only). */
+  features(teamAId: string, teamBId: string, at: string, tier: Tier = "unranked"): MatchFeatures {
+    const a = this.current(teamAId, at, tier);
+    const b = this.current(teamBId, at, tier);
+    const ms = Date.parse(at);
+    return {
+      eloLogit: (a.rating - b.rating) * LN10_400,
+      exposure: this.exposure(teamAId) - this.exposure(teamBId),
+      momentum: (this.momentum(teamAId, ms, a.rating) - this.momentum(teamBId, ms, b.rating)) / 100,
+    };
+  }
 
   /** Rating as of `at` (applies inactivity regression without mutating). */
   private current(teamId: string, at: string, tier: Tier): { rating: number; games: number } {
@@ -125,10 +183,24 @@ export class EloModel {
     const p = this.predict(m.teamAId, m.teamBId, m.startsAt, m.tier);
     const aWon = m.winnerId === m.teamAId ? 1 : 0;
     const margin = m.score ? Math.abs(m.score.a - m.score.b) : 1;
-    const k = this.config.k * (1 + this.config.marginWeight * Math.max(0, margin - 1));
+    const k =
+      this.config.k * this.config.tierK[m.tier] * (1 + this.config.marginWeight * Math.max(0, margin - 1));
     const delta = k * (aWon - p.pA);
     this.teams.set(m.teamAId, { teamId: m.teamAId, rating: p.ratingA + delta, games: p.gamesA + 1, lastPlayed: m.startsAt });
     this.teams.set(m.teamBId, { teamId: m.teamBId, rating: p.ratingB - delta, games: p.gamesB + 1, lastPlayed: m.startsAt });
+    const ms = Date.parse(m.startsAt);
+    for (const [id, rating] of [
+      [m.teamAId, p.ratingA + delta],
+      [m.teamBId, p.ratingB - delta],
+    ] as const) {
+      const tiers = this.recentTiers.get(id) ?? [];
+      tiers.push(m.tier);
+      if (tiers.length > EXPOSURE_WINDOW) tiers.shift();
+      this.recentTiers.set(id, tiers);
+      const h = this.history.get(id) ?? [];
+      h.push([ms, rating]);
+      this.history.set(id, h);
+    }
   }
 
   ratings(): TeamRating[] {
