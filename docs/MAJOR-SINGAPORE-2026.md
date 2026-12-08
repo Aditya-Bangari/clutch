@@ -59,3 +59,24 @@ Note: G2 beat Vitality in Stage 3, yet the model still has them last (pool-infla
 | SF1 | FURIA | | |
 | SF2 | FUT | | |
 | Final | FURIA | | |
+
+## Beat the AI: founder vs Clutch (locked 2026-12-08, in-game Pick'Em)
+
+The in-game bracket confirms the semifinal pairing: the G2/NIP and FUT/NAVI winners meet in one semi, and the Vitality/ONE and FURIA/Spirit winners in the other.
+
+| Match | Founder | Clutch | Winner |
+|---|---|---|---|
+| G2 vs NIP | NIP | NIP | |
+| FUT vs NAVI | **NAVI** | **FUT** | |
+| THE ONE vs Vitality | Vitality | Vitality | |
+| FURIA vs Spirit | FURIA | FURIA | |
+| Semi (G2/NIP/FUT/NAVI) | **NAVI** | **FUT** | |
+| Semi (VIT/ONE/FURIA/TS) | FURIA | FURIA | |
+| Grand final | FURIA | FURIA | |
+
+The brackets are identical except for the FUT/NAVI side.
+
+Odds under the model of hitting each coin goal:
+- ≥2 correct quarterfinals: founder 78%, Clutch 80%.
+- ≥1 correct semifinal: founder 56%, Clutch 60%.
+- Grand final (FURIA): 29% for both.
