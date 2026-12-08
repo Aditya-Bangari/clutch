@@ -12,7 +12,8 @@
     "major": "tsx scripts/major.ts",
     "tier-k": "tsx scripts/tier-k.ts",
     "calibrate": "tsx scripts/calibrate.ts",
-    "shadow": "tsx scripts/shadow.ts"
+    "shadow": "tsx scripts/shadow.ts",
+    "snapshot": "tsx scripts/snapshot.ts"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
