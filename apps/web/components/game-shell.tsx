@@ -17,7 +17,7 @@ export function GameShell({ game, children }: { game: Game; children: React.Reac
           </Link>
           <div className="h-5 w-px bg-line" />
           <div className="flex items-center gap-2">
-            <Icon className="h-5 w-5 text-accent" strokeWidth={1.75} aria-hidden />
+            <Icon className="h-5 w-5 text-primary" strokeWidth={1.75} aria-hidden />
             <span className="font-display text-lg font-bold tracking-wide">{entry.name}</span>
           </div>
           <span className="ml-auto font-mono text-[11px] uppercase tracking-widest text-muted">

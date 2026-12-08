@@ -23,8 +23,8 @@ export interface BracketData {
 
 const PICK_STYLE: Record<PickStatus, string> = {
   pending: "border-line text-fg",
-  live: "border-accent text-fg",
-  correct: "border-emerald-400/70 bg-emerald-400/10 text-fg",
+  live: "border-primary text-fg",
+  correct: "border-win/70 bg-win/10 text-fg",
   wrong: "border-rose-400/60 bg-rose-400/5 text-muted",
 };
 
@@ -47,7 +47,7 @@ function TeamBox({ team, match, odds }: { team: LiveTeam; match?: LiveMatch; odd
         </span>
       )}
       {match && match.status !== "upcoming" && (
-        <span className={cn("w-4 text-right font-mono text-sm tabular-nums", match.status === "live" && "text-accent")}>
+        <span className={cn("w-4 text-right font-mono text-sm tabular-nums", match.status === "live" && "text-primary")}>
           {team.score}
         </span>
       )}
@@ -73,12 +73,12 @@ function PickBox({ pick, data, actualWinner }: { pick?: GradedPick; data: Bracke
           {data.teamName(pick.teamId)}
         </span>
         {pick.status === "live" && (
-          <span className="font-mono text-[10px] uppercase tracking-widest text-accent">Live</span>
+          <span className="font-mono text-[10px] uppercase tracking-widest text-primary">Live</span>
         )}
         {Icon && (
           <Icon
             aria-label={pick.status}
-            className={cn("h-4 w-4", pick.status === "correct" ? "text-emerald-300" : "text-rose-300")}
+            className={cn("h-4 w-4", pick.status === "correct" ? "text-win" : "text-rose-300")}
           />
         )}
       </div>
@@ -160,8 +160,8 @@ export function Goals({ picker }: { picker: GradedPicker }) {
   return (
     <div className="rounded-game border border-line bg-surface">
       <div className="flex items-center gap-3 border-b border-line p-4">
-        <div className="grid h-12 w-12 place-items-center rounded-full border border-accent/50 bg-accent/10">
-          <Trophy className="h-5 w-5 text-accent" aria-hidden />
+        <div className="grid h-12 w-12 place-items-center rounded-full border border-primary/50 bg-primary/10">
+          <Trophy className="h-5 w-5 text-primary" aria-hidden />
         </div>
         <div>
           <p className="font-stat text-2xl font-bold tabular-nums">
@@ -174,7 +174,7 @@ export function Goals({ picker }: { picker: GradedPicker }) {
         </div>
       </div>
       <ul className="grid gap-1 p-2 text-sm">
-        <li className="flex items-center gap-2.5 rounded-game bg-emerald-400/10 px-3 py-2 text-emerald-200">
+        <li className="flex items-center gap-2.5 rounded-game bg-win/10 px-3 py-2 text-win">
           <Check className="h-4 w-4 shrink-0" aria-hidden /> Place all seven picks before the playoffs begin
         </li>
         {picker.goals.map((g) => (
@@ -182,7 +182,7 @@ export function Goals({ picker }: { picker: GradedPicker }) {
             key={g.round}
             className={cn(
               "flex items-center gap-2.5 rounded-game px-3 py-2",
-              g.met ? "bg-emerald-400/10 text-emerald-200" : g.dead ? "bg-rose-400/10 text-rose-200" : "text-muted",
+              g.met ? "bg-win/10 text-win" : g.dead ? "bg-rose-400/10 text-rose-200" : "text-muted",
             )}
           >
             {g.met ? (
@@ -211,7 +211,7 @@ export function Goals({ picker }: { picker: GradedPicker }) {
 
 export function LockedBadge({ date }: { date: string }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-game border border-dashed border-emerald-400/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-emerald-300">
+    <span className="inline-flex items-center gap-2 rounded-game border border-dashed border-win/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-win">
       <Lock className="h-3.5 w-3.5" aria-hidden /> Picks locked {date}
     </span>
   );

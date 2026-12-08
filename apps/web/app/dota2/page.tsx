@@ -10,7 +10,7 @@ export default function Dota2Page() {
   return (
     <GameShell game="dota2">
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-24 text-center">
-        <div className="grid h-20 w-20 place-items-center rounded-game border border-accent/40 bg-surface text-accent">
+        <div className="grid h-20 w-20 place-items-center rounded-game border border-primary/40 bg-surface text-primary">
           <Crown className="h-10 w-10" strokeWidth={1.5} aria-hidden />
         </div>
         <h1 className="mt-8 font-title text-4xl font-bold tracking-wide">The Dota scout is coming</h1>
@@ -20,7 +20,7 @@ export default function Dota2Page() {
         </p>
         <Link
           href="/cs2"
-          className="mt-8 rounded-game bg-accent px-5 py-2.5 font-semibold text-accent-fg transition hover:opacity-90"
+          className="mt-8 rounded-game bg-primary px-5 py-2.5 font-semibold text-primary-fg transition hover:opacity-90"
         >
           Try the CS2 scout meanwhile
         </Link>

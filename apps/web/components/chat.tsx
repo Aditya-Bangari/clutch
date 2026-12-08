@@ -24,7 +24,7 @@ function ToolTrace({ part }: { part: ToolPart }) {
   return (
     <details className="my-2 rounded-game border border-line bg-surface text-xs">
       <summary className="flex cursor-pointer items-center gap-2 px-3 py-2 font-mono text-muted">
-        <Wrench className="h-3.5 w-3.5 text-accent" aria-hidden />
+        <Wrench className="h-3.5 w-3.5 text-primary" aria-hidden />
         {name} · {part.state}
         {summary}
       </summary>
@@ -63,7 +63,7 @@ export function Chat({ suggestions }: { suggestions: string[] }) {
                 <button
                   key={s}
                   onClick={() => send(s)}
-                  className="rounded-game border border-line bg-surface px-3 py-2 text-sm text-fg transition hover:border-accent hover:text-accent"
+                  className="rounded-game border border-line bg-surface px-3 py-2 text-sm text-fg transition hover:border-primary hover:text-primary"
                 >
                   {s}
                 </button>
@@ -82,7 +82,7 @@ export function Chat({ suggestions }: { suggestions: string[] }) {
               switch (part.type) {
                 case "text":
                   return message.role === "user" ? (
-                    <div key={key} className="rounded-game bg-accent px-4 py-2 font-medium text-accent-fg">
+                    <div key={key} className="rounded-game bg-primary px-4 py-2 font-medium text-primary-fg">
                       {part.text}
                     </div>
                   ) : (
@@ -104,7 +104,7 @@ export function Chat({ suggestions }: { suggestions: string[] }) {
         {status === "submitted" && <div className="font-mono text-sm text-muted">Scouting…</div>}
 
         {errorInfo && (
-          <div role="alert" className="rounded-game border border-red-900 bg-red-950/60 p-3 text-sm text-red-300">
+          <div role="alert" className="rounded-game border border-loss/40 bg-loss/10 p-3 text-sm text-loss">
             <p className="font-medium">{errorInfo.title}</p>
             {errorInfo.detail && <p className="mt-1 opacity-80">{errorInfo.detail}</p>}
             <button className="mt-2 underline" onClick={() => regenerate()}>
@@ -121,7 +121,7 @@ export function Chat({ suggestions }: { suggestions: string[] }) {
         }}
         className="fixed inset-x-0 bottom-0 mx-auto w-full max-w-3xl bg-gradient-to-t from-bg from-60% to-transparent px-4 pb-6 pt-6"
       >
-        <div className="flex items-center gap-2 rounded-game border border-line bg-surface p-1.5 pl-4 shadow-2xl focus-within:border-accent">
+        <div className="flex items-center gap-2 rounded-game border border-line bg-surface p-1.5 pl-4 shadow-2xl focus-within:border-primary">
           <input
             value={input}
             onChange={(e) => setInput(e.currentTarget.value)}
@@ -133,7 +133,7 @@ export function Chat({ suggestions }: { suggestions: string[] }) {
             type="submit"
             disabled={busy || !input.trim()}
             aria-label="Send"
-            className="grid h-9 w-9 place-items-center rounded-game bg-accent text-accent-fg transition disabled:opacity-40"
+            className="grid h-9 w-9 place-items-center rounded-game bg-primary text-primary-fg transition disabled:opacity-40"
           >
             <ArrowUp className="h-4 w-4" aria-hidden />
           </button>

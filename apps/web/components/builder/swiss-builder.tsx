@@ -85,7 +85,7 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
                 onClick={() => chooseLevel(l)}
                 className={cn(
                   "rounded-[calc(var(--radius-game)-4px)] px-2 py-1.5 text-sm transition-colors",
-                  level === l ? "bg-accent text-bg font-semibold" : "text-muted hover:text-fg",
+                  level === l ? "bg-primary text-bg font-semibold" : "text-muted hover:text-fg",
                 )}
               >
                 {RISK_LEVELS[l].label}
@@ -106,6 +106,7 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
               <Stat label="7+ correct" value={pct(stats.atLeast[7]!)} />
               <Stat
                 label="Beat Clutch AI"
+                accent
                 value={bold.size === 0 ? "—" : pct(vsAi.win)}
                 note={bold.size === 0 ? "These are Clutch AI's picks" : `tie ${pct(vsAi.tie)}`}
               />
@@ -130,7 +131,7 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
               <button
                 onClick={() => setRevealed(true)}
                 disabled={!complete}
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-game border border-accent/60 px-3 py-2 text-sm text-accent hover:bg-accent/10 disabled:opacity-40"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-game border border-primary/60 px-3 py-2 text-sm text-primary hover:bg-primary/10 disabled:opacity-40"
               >
                 <Eye className="h-4 w-4" aria-hidden /> Reveal real results
               </button>
@@ -155,18 +156,18 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
                       key={id}
                       className={cn(
                         "flex items-center gap-2 rounded-game border px-2 py-1.5",
-                        revealed ? (hit(cat, id) ? "border-emerald-400/60 bg-emerald-400/10" : "border-red-400/50 bg-red-400/10") : "border-line bg-bg",
+                        revealed ? (hit(cat, id) ? "border-win/60 bg-win/10" : "border-loss/50 bg-loss/10") : "border-line bg-bg",
                       )}
                     >
                       {flags[id]}
                       <span className="min-w-0 flex-1 truncate text-sm">{name(id)}</span>
                       {bold.has(`${cat}|${id}`) && (
-                        <span className="rounded bg-accent/15 px-1 font-mono text-[9px] uppercase tracking-wider text-accent">bold</span>
+                        <span className="rounded bg-secondary/15 px-1 font-mono text-[9px] uppercase tracking-wider text-secondary">bold</span>
                       )}
                       {revealed ? (
                         <span className="flex items-center gap-1 font-mono text-[11px] text-muted">
                           {snapshot.results?.[id]}
-                          {hit(cat, id) ? <Check className="h-3.5 w-3.5 text-emerald-300" aria-label="correct" /> : <X className="h-3.5 w-3.5 text-red-300" aria-label="wrong" />}
+                          {hit(cat, id) ? <Check className="h-3.5 w-3.5 text-win" aria-label="correct" /> : <X className="h-3.5 w-3.5 text-loss" aria-label="wrong" />}
                         </span>
                       ) : (
                         <span className="font-mono text-[11px] tabular-nums text-muted">{pct(chance(cat, id))}</span>
@@ -230,7 +231,7 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
                                   title={active ? `Remove from ${label}` : full ? `${label} is full: remove a team first` : `Pick ${label}`}
                                   className={cn(
                                     "w-10 rounded border px-1 py-0.5 font-mono text-[11px]",
-                                    active ? "border-accent bg-accent text-bg" : "border-line text-muted hover:text-fg",
+                                    active ? "border-primary bg-primary text-bg" : "border-line text-muted hover:text-fg",
                                     "disabled:cursor-not-allowed disabled:opacity-30",
                                   )}
                                 >
@@ -252,12 +253,12 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
   );
 }
 
-function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
+function Stat({ label, value, note, accent }: { label: string; value: string; note?: string; accent?: boolean }) {
   return (
     <div className="flex items-baseline justify-between gap-2">
       <dt className="text-sm text-muted">{label}</dt>
       <dd className="text-right">
-        <span className="font-stat text-xl font-bold tabular-nums">{value}</span>
+        <span className={cn("font-stat text-xl font-bold tabular-nums", accent && "text-accent")}>{value}</span>
         {note && <span className="block text-[11px] text-muted">{note}</span>}
       </dd>
     </div>

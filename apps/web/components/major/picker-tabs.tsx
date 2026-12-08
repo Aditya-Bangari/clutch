@@ -19,7 +19,7 @@ export function PickerTabs({ tabs }: { tabs: { id: string; label: ReactNode; pan
             onClick={() => setActive(t.id)}
             className={cn(
               "rounded-game px-4 py-1.5 font-mono text-xs uppercase tracking-widest transition-colors",
-              active === t.id ? "bg-accent text-accent-fg" : "text-muted hover:text-fg",
+              active === t.id ? "bg-primary text-primary-fg" : "text-muted hover:text-fg",
             )}
           >
             {t.label}

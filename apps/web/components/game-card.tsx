@@ -18,7 +18,7 @@ export function GameCard({ game, featured = false }: { game: GameEntry; featured
       data-game={game.id}
       className={[
         "group relative flex h-full flex-col overflow-hidden rounded-game border border-line bg-surface p-6 transition",
-        clickable ? "hover:-translate-y-0.5 hover:border-accent" : "opacity-60",
+        clickable ? "hover:-translate-y-0.5 hover:border-primary" : "opacity-60",
         featured ? "min-h-96" : "min-h-64",
       ].join(" ")}
     >
@@ -26,7 +26,7 @@ export function GameCard({ game, featured = false }: { game: GameEntry; featured
       {game.id === "cs2" && <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />}
       <div
         className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-25 blur-3xl transition group-hover:opacity-40"
-        style={{ background: "var(--accent)" }}
+        style={{ background: "var(--primary)" }}
       />
       {featured && isLive && (
         // Light running around the live card (Magic UI Border Beam); hidden for reduced motion
@@ -34,8 +34,8 @@ export function GameCard({ game, featured = false }: { game: GameEntry; featured
           size={140}
           duration={9}
           borderWidth={1.5}
-          colorFrom="var(--accent)"
-          colorTo="var(--accent-2)"
+          colorFrom="var(--primary)"
+          colorTo="var(--secondary)"
           className="motion-reduce:hidden"
         />
       )}
@@ -53,21 +53,21 @@ export function GameCard({ game, featured = false }: { game: GameEntry; featured
         <Icon
           aria-hidden
           strokeWidth={0.6}
-          className="pointer-events-none absolute -right-10 top-1/2 h-[22rem] w-[22rem] -translate-y-1/2 text-accent opacity-[0.07] transition duration-500 group-hover:rotate-45 group-hover:opacity-[0.12] max-md:h-64 max-md:w-64"
+          className="pointer-events-none absolute -right-10 top-1/2 h-[22rem] w-[22rem] -translate-y-1/2 text-primary opacity-[0.07] transition duration-500 group-hover:rotate-45 group-hover:opacity-[0.12] max-md:h-64 max-md:w-64"
         />
       )}
 
       <div className="relative flex items-start justify-between">
-        <div className="grid h-14 w-14 place-items-center rounded-game border border-accent/40 bg-bg/60 text-accent">
+        <div className="grid h-14 w-14 place-items-center rounded-game border border-primary/40 bg-bg/60 text-primary">
           <Icon className="h-7 w-7" strokeWidth={1.75} aria-hidden />
         </div>
         <span
           className={[
             "rounded-game px-2 py-1 font-mono text-[11px] uppercase tracking-widest",
-            isLive ? "bg-accent text-accent-fg" : "border border-line text-muted",
+            isLive ? "bg-primary text-primary-fg" : "border border-line text-muted",
           ].join(" ")}
         >
-          {isLive && <span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-accent-fg align-middle" />}
+          {isLive && <span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-primary-fg align-middle" />}
           {STATUS_LABEL[game.status]}
         </span>
       </div>
@@ -78,7 +78,7 @@ export function GameCard({ game, featured = false }: { game: GameEntry; featured
         </h2>
         <p className="mt-2 max-w-sm text-sm text-muted">{game.tagline}</p>
         {clickable && (
-          <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent">
+          <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
             {isLive ? "Build your Pick'Em" : "Take a look"}
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
           </span>

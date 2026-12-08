@@ -110,7 +110,7 @@ async function Results() {
       <div className="mt-3 flex items-center justify-center gap-6 rounded-game border border-line bg-surface py-4">
         {[clutch!, founder!].map((g, i) => (
           <div key={g.id} className={cn("flex items-center gap-3", i === 1 && "flex-row-reverse")}>
-            <span className={cn("font-display text-lg font-bold", lead?.id === g.id ? "text-accent" : "text-fg")}>
+            <span className={cn("font-display text-lg font-bold", lead?.id === g.id ? "text-primary" : "text-fg")}>
               {g.label}
             </span>
             <span className="font-stat text-4xl font-bold tabular-nums">{g.correct}</span>

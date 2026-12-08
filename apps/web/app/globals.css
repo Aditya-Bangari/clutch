@@ -12,9 +12,13 @@
   --border: #252a36;
   --fg: #e9ebf1;
   --muted: #8a92a6;
+  --primary: #e9ebf1;
+  --secondary: #8a92a6;
+  --primary-fg: #0a0c10;
   --accent: #e9ebf1;
-  --accent-2: #8a92a6;
-  --accent-fg: #0a0c10;
+  /* Results: fixed meaning everywhere, never reused for anything else */
+  --win: #34d399;
+  --loss: #f87171;
   --radius: 10px;
   /* Type system (founder pick 2026-12-08): Oxanium page titles, Chakra Petch
      display + numbers, Inter body, JetBrains Mono labels */
@@ -23,7 +27,7 @@
   color-scheme: dark;
 }
 
-/* CS2 — tactical: slate, T-side orange, CT-side blue, hard edges */
+/* CS2 — palette 1 "T-side / CT-side": amber primary, CT-blue secondary, green accent */
 [data-game="cs2"] {
   --bg: #0b0e13;
   --surface: #11161e;
@@ -31,9 +35,10 @@
   --border: #243142;
   --fg: #e6ebf2;
   --muted: #8796ab;
-  --accent: #f0a33c;
-  --accent-2: #5b9bd5;
-  --accent-fg: #14100a;
+  --primary: #f0a33c;
+  --secondary: #5b9bd5;
+  --primary-fg: #14100a;
+  --accent: #34d399;
   --radius: 2px;
   --title: var(--font-oxanium);
   --display: var(--font-chakra);
@@ -47,9 +52,10 @@
   --border: #3a2a22;
   --fg: #efe6da;
   --muted: #a08f7d;
+  --primary: #d1ab5c;
+  --secondary: #b3302a;
+  --primary-fg: #160f08;
   --accent: #d1ab5c;
-  --accent-2: #b3302a;
-  --accent-fg: #160f08;
   --radius: 6px;
   --title: var(--font-cinzel);
   --display: var(--font-cinzel);
@@ -57,9 +63,9 @@
 
 /* Valorant — later */
 [data-game="valorant"] {
-  --accent: #ff4655;
-  --accent-2: #0fdcbe;
-  --accent-fg: #160608;
+  --primary: #ff4655;
+  --secondary: #0fdcbe;
+  --primary-fg: #160608;
   --radius: 0px;
 }
 
@@ -70,9 +76,12 @@
   --color-line: var(--border);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-secondary: var(--secondary);
   --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
-  --color-accent-fg: var(--accent-fg);
+  --color-win: var(--win);
+  --color-loss: var(--loss);
   --radius-game: var(--radius);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jbmono);

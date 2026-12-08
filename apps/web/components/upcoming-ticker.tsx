@@ -36,7 +36,7 @@ export async function UpcomingTicker() {
     >
       <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
         <span className="whitespace-nowrap">
-          <span className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-accent align-middle motion-reduce:animate-none" />
+          <span className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-primary align-middle motion-reduce:animate-none" />
           Upcoming<span className="hidden sm:inline"> · CS2 · UTC</span>
         </span>
         {/* PandaScore terms: attribution must read "Source: PandaScore" — never shorten */}
@@ -51,7 +51,7 @@ export async function UpcomingTicker() {
           // Each item carries its own trailing divider, so the seam where the
           // marquee loops gets one too.
           <div key={m.id} className="flex shrink-0 items-center gap-3 whitespace-nowrap text-sm">
-            <span className="font-mono text-xs text-accent">{time.format(new Date(m.startsAt))}</span>
+            <span className="font-mono text-xs text-primary">{time.format(new Date(m.startsAt))}</span>
             <span className="font-semibold text-fg">{m.teamA.name}</span>
             <span className="font-mono text-xs text-muted">vs</span>
             <span className="font-semibold text-fg">{m.teamB.name}</span>
