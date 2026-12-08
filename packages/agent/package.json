@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "smoke:pandascore": "vitest run --mode smoke pandascore.smoke --silent=false",
-    "fetch:history": "tsx scripts/fetch-history.ts"
+    "fetch:history": "tsx scripts/fetch-history.ts",
+    "grade:major": "tsx scripts/grade-major.ts"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
@@ -20,6 +21,7 @@
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.115",
     "ai": "^7.1.1",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "@clutch/engine": "workspace:*"
   }
 }

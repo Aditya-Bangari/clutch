@@ -36,6 +36,8 @@ export type RawTournament = z.infer<typeof RawTournamentSchema>;
 
 export const RawMatchSchema = z.object({
   id: z.number(),
+  /** e.g. "Quarterfinal 1: FURIA vs TS" */
+  name: z.string().nullish(),
   begin_at: z.string().nullish(),
   scheduled_at: z.string().nullish(),
   /** "not_started" | "running" | "finished" | "canceled" | "postponed" */

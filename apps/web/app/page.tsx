@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { Footer } from "@/components/footer";
 import { GameCard } from "@/components/game-card";
@@ -25,6 +26,12 @@ export default function Home() {
           <p className="mt-4 max-w-xl text-lg text-muted">
             Build smarter Pick&apos;Ems with an AI scout that reads the data for you. By players, for players.
           </p>
+          <Link
+            href="/major"
+            className="mt-4 inline-flex items-center gap-1.5 text-sm text-fg underline decoration-line underline-offset-4 hover:decoration-fg"
+          >
+            Live test: Founder vs Clutch at the PGL Major <span aria-hidden>→</span>
+          </Link>
         </header>
 
         <Suspense fallback={null}>
