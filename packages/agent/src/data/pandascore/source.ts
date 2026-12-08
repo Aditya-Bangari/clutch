@@ -26,6 +26,18 @@ const PATH: Record<string, string> = {
 };
 
 /**
+ * Filter status server-side. /past also returns canceled matches, whose
+ * begin_at is null — and the live API sorts nulls FIRST on "-begin_at"
+ * (the docs say last), so without this they fill the page.
+ */
+const STATUS_FILTER: Record<string, string> = {
+  upcoming: "not_started,postponed",
+  live: "running",
+  finished: "finished",
+  canceled: "canceled",
+};
+
+/**
  * Real CS2 data from PandaScore (free "Fixtures" plan: schedules, results,
  * rosters — no stats). Display requires "Source: PandaScore" attribution;
  * tool results carry source: "pandascore" so the UI can show it.
@@ -55,6 +67,7 @@ export class PandaScoreDataSource implements EsportsDataSource {
       (q.status && PATH[q.status]) ?? "/csgo/matches",
       {
         "filter[opponent_id]": teamNum,
+        "filter[status]": q.status ? STATUS_FILTER[q.status] : undefined,
         "range[begin_at]": range,
         sort: q.status === "upcoming" ? "begin_at" : "-begin_at",
         // Over-fetch a little: TBD and CS:GO-era rows get dropped below.

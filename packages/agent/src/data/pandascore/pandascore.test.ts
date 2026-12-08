@@ -130,6 +130,8 @@ describe("PandaScoreDataSource + tools", () => {
     expect(res.results[0]!.opponent.name).toBe("Beta Unit");
     const past = calls.find((u) => u.pathname === "/csgo/matches/past")!;
     expect(past.searchParams.get("filter[opponent_id]")).toBe("1");
+    // canceled rows (null begin_at) must be filtered server-side, not after paging
+    expect(past.searchParams.get("filter[status]")).toBe("finished");
     // teams + tournament came embedded in the matches: no extra lookups
     expect(calls.map((u) => u.pathname)).toEqual(["/csgo/teams", "/csgo/matches/past"]);
   });
