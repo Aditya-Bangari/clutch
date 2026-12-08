@@ -32,7 +32,8 @@ export const TournamentSchema = z.object({
   id: z.string(),
   game: GameSchema,
   name: z.string(),
-  tier: z.enum(["s", "a", "b", "c"]),
+  /** PandaScore's ranking: s > a > b > c > d > unranked. */
+  tier: z.enum(["s", "a", "b", "c", "d", "unranked"]),
   /** e.g. "swiss", "groups", "playoffs" — drives the pick'em builder later. */
   stage: z.string(),
   lan: z.boolean(),

@@ -1,6 +1,15 @@
 export * from "./schemas";
 export type { EsportsDataSource, MatchQuery } from "./data/source";
 export { SeedDataSource } from "./data/seed-source";
+export { createDataSource } from "./data/create-data-source";
+export { PandaScoreClient, PandaScoreError } from "./data/pandascore/client";
+export { PandaScoreDataSource } from "./data/pandascore/source";
+export {
+  createGetTeamResultsTool,
+  runGetTeamResults,
+  TeamResultsSchema,
+  type TeamResults,
+} from "./tools/get-team-results";
 export {
   createGetUpcomingMatchesTool,
   runGetUpcomingMatches,

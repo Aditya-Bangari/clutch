@@ -2,6 +2,7 @@ import { anthropic, type AnthropicLanguageModelOptions } from "@ai-sdk/anthropic
 import { ToolLoopAgent, isStepCount, type InferAgentUIMessage } from "ai";
 import type { EsportsDataSource } from "./data/source";
 import { CLUTCH_SYSTEM_PROMPT } from "./prompts/system";
+import { createGetTeamResultsTool } from "./tools/get-team-results";
 import { createGetUpcomingMatchesTool } from "./tools/get-upcoming-matches";
 
 /** Change the model in one place (or via CLUTCH_MODEL). */
@@ -10,6 +11,7 @@ export const DEFAULT_MODEL = "claude-opus-5-5";
 export function createTools(source: EsportsDataSource) {
   return {
     getUpcomingMatches: createGetUpcomingMatchesTool(source),
+    getTeamResults: createGetTeamResultsTool(source),
   };
 }
 

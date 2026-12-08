@@ -6,6 +6,37 @@ import { ArrowUp, Wrench } from "lucide-react";
 import { useState } from "react";
 import { describeChatError } from "@/lib/chat-error";
 
+type ToolPart = Extract<ClutchUIMessage["parts"][number], { type: `tool-${string}` }>;
+
+const SOURCE_LABEL: Record<string, string> = {
+  pandascore: "Source: PandaScore",
+  seed: "sample data",
+};
+
+function ToolTrace({ part }: { part: ToolPart }) {
+  const name = part.type.slice("tool-".length);
+  let summary = "";
+  if (part.state === "output-available") {
+    const out = part.output;
+    const count = "matches" in out ? `${out.matches.length} matches` : `${out.results.length} results`;
+    summary = ` · ${count} · ${SOURCE_LABEL[out.source] ?? out.source}`;
+  }
+  return (
+    <details className="my-2 rounded-game border border-line bg-surface text-xs">
+      <summary className="flex cursor-pointer items-center gap-2 px-3 py-2 font-mono text-muted">
+        <Wrench className="h-3.5 w-3.5 text-accent" aria-hidden />
+        {name} · {part.state}
+        {summary}
+      </summary>
+      <pre className="overflow-x-auto px-3 pb-3 text-muted">
+        {part.state === "output-error"
+          ? part.errorText
+          : JSON.stringify(part.state === "output-available" ? part.output : part.input, null, 2)}
+      </pre>
+    </details>
+  );
+}
+
 export function Chat({ suggestions }: { suggestions: string[] }) {
   const [input, setInput] = useState("");
   const { messages, sendMessage, status, error, regenerate } = useChat<ClutchUIMessage>();
@@ -60,21 +91,9 @@ export function Chat({ suggestions }: { suggestions: string[] }) {
                     </div>
                   );
                 case "tool-getUpcomingMatches":
-                  // Raw tool trace for now — real MatchCards arrive on Day 5.
-                  return (
-                    <details key={key} className="my-2 rounded-game border border-line bg-surface text-xs">
-                      <summary className="flex cursor-pointer items-center gap-2 px-3 py-2 font-mono text-muted">
-                        <Wrench className="h-3.5 w-3.5 text-accent" aria-hidden />
-                        getUpcomingMatches · {part.state}
-                        {part.state === "output-available" &&
-                          ` · ${part.output.matches.length} matches` +
-                            (part.output.isSampleData ? " · sample data" : "")}
-                      </summary>
-                      <pre className="overflow-x-auto px-3 pb-3 text-muted">
-                        {JSON.stringify(part.state === "output-available" ? part.output : part.input, null, 2)}
-                      </pre>
-                    </details>
-                  );
+                case "tool-getTeamResults":
+                  // Raw tool trace for now — real cards arrive on Day 5.
+                  return <ToolTrace key={key} part={part} />;
                 default:
                   return null;
               }

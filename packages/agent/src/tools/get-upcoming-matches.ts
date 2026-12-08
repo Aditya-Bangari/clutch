@@ -2,6 +2,7 @@ import { tool } from "ai";
 import { z } from "zod";
 import type { EsportsDataSource } from "../data/source";
 import { DataSourceIdSchema, GameSchema, TeamSchema, TournamentSchema } from "../schemas";
+import { loadMatchRefs } from "./shared";
 
 export const getUpcomingMatchesInput = z.object({
   game: GameSchema.default("cs2").describe("Which game. Only cs2 has data right now."),
@@ -64,12 +65,7 @@ export async function runGetUpcomingMatches(
     limit,
   });
 
-  const [teams, tournaments] = await Promise.all([
-    source.getTeams([...new Set(matches.flatMap((m) => [m.teamAId, m.teamBId]))]),
-    source.getTournaments([...new Set(matches.map((m) => m.tournamentId))]),
-  ]);
-  const teamById = new Map(teams.map((t) => [t.id, t]));
-  const tournamentById = new Map(tournaments.map((t) => [t.id, t]));
+  const refs = await loadMatchRefs(source, matches);
 
   return UpcomingMatchesResultSchema.parse({
     ...base,
@@ -77,9 +73,9 @@ export async function runGetUpcomingMatches(
       id: m.id,
       startsAt: m.startsAt,
       bestOf: m.bestOf,
-      teamA: teamById.get(m.teamAId),
-      teamB: teamById.get(m.teamBId),
-      tournament: tournamentById.get(m.tournamentId),
+      teamA: refs.team.get(m.teamAId),
+      teamB: refs.team.get(m.teamBId),
+      tournament: refs.tournament.get(m.tournamentId),
     })),
     note: matches.length === 0 ? `No upcoming ${game} matches in the next ${days} days.` : undefined,
   });

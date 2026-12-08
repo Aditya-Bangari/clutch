@@ -6,7 +6,7 @@
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"],
-      "env": ["ANTHROPIC_API_KEY", "CLUTCH_MODEL"]
+      "env": ["ANTHROPIC_API_KEY", "CLUTCH_MODEL", "PANDASCORE_TOKEN"]
     },
     "dev": { "cache": false, "persistent": true },
     "typecheck": { "dependsOn": ["^typecheck"] },
