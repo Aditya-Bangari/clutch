@@ -17,6 +17,7 @@ export {
   type UpcomingMatchesResult,
 } from "./tools/get-upcoming-matches";
 export { CLUTCH_SYSTEM_PROMPT } from "./prompts/system";
+export { createDevModeStream, planDevModeReply, type DevModePlan } from "./dev-mode";
 export {
   createClutchAgent,
   createTools,
