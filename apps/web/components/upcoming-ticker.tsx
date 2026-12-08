@@ -29,20 +29,27 @@ export async function UpcomingTicker() {
   if (!data || data.matches.length === 0) return null;
 
   return (
-    <section data-game="cs2" aria-label="Upcoming CS2 matches" className="border-y border-line bg-surface/40">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 pt-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
-        <span>
+    <section
+      data-game="cs2"
+      aria-label="Upcoming CS2 matches"
+      className="overflow-hidden rounded-game border border-line bg-surface/60 backdrop-blur-sm"
+    >
+      <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
+        <span className="whitespace-nowrap">
           <span className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-accent align-middle motion-reduce:animate-none" />
-          Upcoming · CS2 · UTC
+          Upcoming<span className="hidden sm:inline"> · CS2 · UTC</span>
         </span>
-        <span>{data.isSampleData ? "Sample data" : "Source: PandaScore"}</span>
+        {/* PandaScore terms: attribution must read "Source: PandaScore" — never shorten */}
+        <span className="whitespace-nowrap">{data.isSampleData ? "Sample data" : "Source: PandaScore"}</span>
       </div>
       <Marquee
         pauseOnHover
         repeat={2}
-        className="[--duration:70s] [--gap:2.5rem] mask-[linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] py-2"
+        className="[--duration:70s] [--gap:0rem] mask-[linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] py-2.5"
       >
         {data.matches.map((m) => (
+          // Each item carries its own trailing divider, so the seam where the
+          // marquee loops gets one too.
           <div key={m.id} className="flex shrink-0 items-center gap-3 whitespace-nowrap text-sm">
             <span className="font-mono text-xs text-accent">{time.format(new Date(m.startsAt))}</span>
             <span className="font-semibold text-fg">{m.teamA.name}</span>
@@ -51,6 +58,7 @@ export async function UpcomingTicker() {
             <span className="text-xs text-muted">
               Bo{m.bestOf} · {m.tournament.name.split(" — ")[0]}
             </span>
+            <span aria-hidden className="mx-5 h-4 w-px bg-line" />
           </div>
         ))}
       </Marquee>

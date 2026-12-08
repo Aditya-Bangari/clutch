@@ -163,10 +163,21 @@ export function HyperText({
       animationFrameId = requestAnimationFrame(animate)
     }
 
+    // Clutch: rAF is throttled or paused in background tabs, during screen
+    // capture and under load, which could leave the text frozen mid-scramble.
+    // Always land on the real text once the duration is up.
+    const settle = isAnimating
+      ? setTimeout(() => {
+          setDisplayText(children.split(""))
+          setIsAnimating(false)
+        }, duration + 50)
+      : undefined
+
     return () => {
       if (animationFrameId !== null) {
         cancelAnimationFrame(animationFrameId)
       }
+      clearTimeout(settle)
     }
   }, [children, duration, isAnimating, characterSet])
 
