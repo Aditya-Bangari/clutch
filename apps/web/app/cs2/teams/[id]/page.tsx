@@ -70,13 +70,15 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
   return (
     <>
       {/* Header */}
-      <header className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 sm:items-end">
+      <header className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
         <div className="hud grid h-16 w-16 shrink-0 place-items-center border border-line bg-surface p-2 sm:h-24 sm:w-24 sm:p-3" style={i(0)}>
           <TeamLogo src={team.logo} name={team.name} size={64} />
         </div>
         <div className="min-w-0 flex-1">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted sm:text-xs sm:tracking-[0.3em]">Team profile · CS2</p>
-          <h1 className="mt-1 font-title text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{team.name}</h1>
+          <h1 className="mt-1 font-title text-[clamp(1.375rem,7vw,1.875rem)] font-bold leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-5xl">
+            {team.name}
+          </h1>
           <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
             <Flag code={team.country} />
             {team.country ? new Intl.DisplayNames(["en"], { type: "region" }).of(team.country) : "International"}
@@ -88,7 +90,7 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
           </p>
         </div>
         {rated && (
-          <div className="flex w-full gap-8 border-t border-line pt-3 sm:w-auto sm:border-0 sm:pt-0 sm:text-right">
+          <div className="flex w-full gap-8 border-t border-line pt-3 sm:w-auto sm:self-end sm:border-0 sm:pt-0 sm:text-right">
             <div>
               <p className="hud-label sm:justify-end">Clutch rank</p>
               <p className="font-stat text-3xl font-bold tabular-nums text-primary sm:text-4xl">
@@ -149,7 +151,7 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
         />
       </section>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_20rem]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_20rem]">
         <div className="flex min-w-0 flex-col gap-6">
           {rated && (
             <Panel n={1} title="Clutch rating, last 12 months">
@@ -199,7 +201,7 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
           </Panel>
         </div>
 
-        <aside className="flex flex-col gap-6">
+        <aside className="flex min-w-0 flex-col gap-6">
           <Panel n={1} title="Roster">
             <p className="-mt-1 mb-3 text-[11px] text-muted">As listed by PandaScore. May include coaches.</p>
             {team.players.length ? (
@@ -235,7 +237,7 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
                 {profile.upcoming.slice(0, 5).map((u) => {
                   const p = u.opponent ? winProb(team.id, u.opponent.id) : null;
                   return (
-                    <li key={u.id} className="text-sm">
+                    <li key={u.id} className="min-w-0 text-sm">
                       <span className="font-mono text-[11px] text-primary">{u.startsAt ? `${dayTime.format(new Date(u.startsAt))} UTC` : "TBD"}</span>
                       <span className="mt-0.5 flex items-center gap-2">
                         vs {u.opponent ? <TeamLink t={u.opponent} /> : "TBD"}
