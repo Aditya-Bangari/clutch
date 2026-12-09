@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "CS2 · Clutch" };
 const TOOLS = [
   { href: "/builder", icon: ListChecks, title: "Pick'Em Builder", body: "Swiss stage picks with safe, balanced or spicy risk. Stage 3 replay.", cta: "Build picks" },
   { href: "/major", icon: Swords, title: "Founder vs Clutch", body: "PGL Major Singapore playoffs. Both brackets locked, graded live.", cta: "See the score" },
-  { href: "/cs2/scout", icon: Bot, title: "Scout chat", body: "Ask about upcoming matches and team form. Early preview.", cta: "Open chat" },
+  { href: "/cs2/scout", icon: Bot, title: "AI scout", body: "Chat with an agent that runs Clutch's engine: win probabilities, team scouting, Pick'Ems you can tweak in plain words.", cta: "Ask the scout" },
 ] as const;
 
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });

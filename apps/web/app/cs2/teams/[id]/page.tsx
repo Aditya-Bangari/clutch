@@ -70,28 +70,28 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
   return (
     <>
       {/* Header */}
-      <header className="mt-6 flex flex-wrap items-end gap-6">
-        <div className="hud grid h-24 w-24 place-items-center border border-line bg-surface p-3" style={i(0)}>
+      <header className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 sm:items-end">
+        <div className="hud grid h-16 w-16 shrink-0 place-items-center border border-line bg-surface p-2 sm:h-24 sm:w-24 sm:p-3" style={i(0)}>
           <TeamLogo src={team.logo} name={team.name} size={64} />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted">Team profile · CS2</p>
-          <h1 className="mt-1 font-title text-4xl font-bold tracking-tight sm:text-5xl">{team.name}</h1>
-          <p className="mt-2 flex items-center gap-2 text-sm text-muted">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted sm:text-xs sm:tracking-[0.3em]">Team profile · CS2</p>
+          <h1 className="mt-1 font-title text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{team.name}</h1>
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
             <Flag code={team.country} />
             {team.country ? new Intl.DisplayNames(["en"], { type: "region" }).of(team.country) : "International"}
             {s.streak && s.streak.n >= 2 && (
-              <span className={cn("ml-2 font-mono text-xs", s.streak.kind === "W" ? "text-win" : "text-loss")}>
+              <span className={cn("font-mono text-xs sm:ml-2", s.streak.kind === "W" ? "text-win" : "text-loss")}>
                 {s.streak.n} {s.streak.kind === "W" ? "wins" : "losses"} in a row
               </span>
             )}
           </p>
         </div>
         {rated && (
-          <div className="flex gap-6 text-right">
+          <div className="flex w-full gap-8 border-t border-line pt-3 sm:w-auto sm:border-0 sm:pt-0 sm:text-right">
             <div>
-              <p className="hud-label justify-end">Clutch rank</p>
-              <p className="font-stat text-4xl font-bold tabular-nums text-primary">
+              <p className="hud-label sm:justify-end">Clutch rank</p>
+              <p className="font-stat text-3xl font-bold tabular-nums text-primary sm:text-4xl">
                 {rated.rank ? (
                   <>
                     #<CountUp value={rated.rank} />
@@ -102,8 +102,8 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
               </p>
             </div>
             <div>
-              <p className="hud-label justify-end">Rating</p>
-              <p className="font-stat text-4xl font-bold tabular-nums">
+              <p className="hud-label sm:justify-end">Rating</p>
+              <p className="font-stat text-3xl font-bold tabular-nums sm:text-4xl">
                 <CountUp value={rated.rating} duration={900} />
               </p>
             </div>
@@ -113,15 +113,15 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
 
       {/* Form */}
       {s.form.length > 0 && (
-        <div className="mt-6 flex items-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="hud-label">Last {s.form.length}</span>
-          <ol className="flex gap-1" aria-label="Recent form, newest first">
+          <ol className="flex flex-wrap gap-1" aria-label="Recent form, newest first">
             {s.form.map((f, k) => (
               <li
                 key={k}
                 style={i(k)}
                 className={cn(
-                  "hud-pop grid h-7 w-7 place-items-center rounded-game font-stat text-xs font-bold",
+                  "hud-pop grid h-6 w-6 place-items-center sm:h-7 sm:w-7 rounded-game font-stat text-xs font-bold",
                   f === "W" ? "bg-win/15 text-win ring-1 ring-win/40" : "bg-loss/15 text-loss ring-1 ring-loss/40",
                 )}
               >
@@ -129,7 +129,7 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
               </li>
             ))}
           </ol>
-          <span className="text-xs text-muted">newest first</span>
+          <span className="hidden text-xs text-muted sm:inline">newest first</span>
         </div>
       )}
 
@@ -145,6 +145,7 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
           value={rec(s.upsets.underdog)}
           note="as Clutch's underdog"
           accent={s.upsets.underdog.w > 0}
+          className="col-span-2 md:col-span-1"
         />
       </section>
 
@@ -174,7 +175,7 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
               <thead className="font-mono text-[10px] uppercase tracking-widest text-muted">
                 <tr className="text-left">
                   <th className="px-4 py-2 font-normal">Event</th>
-                  <th className="px-2 py-2 font-normal">Tier</th>
+                  <th className="hidden px-2 py-2 font-normal sm:table-cell">Tier</th>
                   <th className="px-2 py-2 text-right font-normal">Series</th>
                   <th className="px-4 py-2 text-right font-normal">Result</th>
                 </tr>
@@ -182,11 +183,11 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
               <tbody>
                 {s.events.slice(0, 14).map((e) => (
                   <tr key={e.event.id} className="border-t border-line">
-                    <td className="px-4 py-2">
-                      <span className="block truncate">{e.event.name}</span>
+                    <td className="w-full max-w-0 px-4 py-2">
+                      <span className="line-clamp-2 sm:line-clamp-1">{e.event.name}</span>
                       <span className="font-mono text-[10px] text-muted">{day.format(new Date(e.lastPlayed))}</span>
                     </td>
-                    <td className="px-2 py-2 font-mono text-xs uppercase text-muted">{e.tier === "unranked" ? "—" : e.tier}</td>
+                    <td className="hidden px-2 py-2 font-mono text-xs uppercase text-muted sm:table-cell">{e.tier === "unranked" ? "—" : e.tier}</td>
                     <td className="px-2 py-2 text-right font-mono text-xs tabular-nums">{rec(e.record)}</td>
                     <td className="px-4 py-2 text-right">
                       <Placement text={e.placement} />
@@ -312,11 +313,11 @@ function Panel({ n, title, flush, children }: { n: number; title: string; flush?
   );
 }
 
-function Tile({ n, label, value, note, accent }: { n: number; label: string; value: string; note: string; accent?: boolean }) {
+function Tile({ n, label, value, note, accent, className }: { n: number; label: string; value: string; note: string; accent?: boolean; className?: string }) {
   return (
-    <div className="hud border border-line bg-surface p-4" style={i(n)}>
+    <div className={cn("hud border border-line bg-surface p-4", className)} style={i(n)}>
       <p className="hud-label">{label}</p>
-      <p className={cn("mt-2 font-stat text-3xl font-bold tabular-nums", accent && "text-accent")}>{value}</p>
+      <p className={cn("mt-2 font-stat text-2xl font-bold sm:text-3xl tabular-nums", accent && "text-accent")}>{value}</p>
       <p className="text-xs text-muted">{note}</p>
     </div>
   );

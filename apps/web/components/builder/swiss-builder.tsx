@@ -74,7 +74,7 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
   };
 
   return (
-    <div className="mt-8 grid gap-6 lg:grid-cols-[18rem_1fr]">
+    <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
       {/* Controls + stats */}
       <aside className="flex flex-col gap-4">
         <section className="hud border border-line bg-surface p-4" style={{ "--i": 0 } as React.CSSProperties}>
@@ -148,7 +148,7 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
         )}
       </aside>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex min-w-0 flex-col gap-6">
         {/* Pick slots */}
         <div className="grid gap-4 md:grid-cols-2">
           {CATS.map(({ cat, label, hint }, ci) => (
@@ -206,16 +206,16 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
         <section className="hud border border-line bg-surface" style={{ "--i": 4 } as React.CSSProperties}>
           <header className="border-b border-line px-3 py-2">
             <h2 className="font-display text-lg font-bold">All teams</h2>
-            <p className="text-xs text-muted">Chance of each outcome. Click a button to move a team into that pick.</p>
+            <p className="text-xs text-muted">Chance of each outcome. Tap a button to move a team into that pick.</p>
           </header>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[36rem] text-sm">
+            <table className="w-full text-sm">
               <thead className="font-mono text-[10px] uppercase tracking-widest text-muted">
                 <tr className="text-left">
                   <th className="px-3 py-2 font-normal">Team</th>
-                  <th className="px-2 py-2 text-right font-normal">3-0</th>
-                  <th className="px-2 py-2 text-right font-normal">Adv</th>
-                  <th className="px-2 py-2 text-right font-normal">0-3</th>
+                  <th className="hidden px-2 py-2 text-right font-normal sm:table-cell">3-0</th>
+                  <th className="hidden px-2 py-2 text-right font-normal sm:table-cell">Adv</th>
+                  <th className="hidden px-2 py-2 text-right font-normal sm:table-cell">0-3</th>
                   <th className="px-3 py-2 text-right font-normal">Pick</th>
                 </tr>
               </thead>
@@ -226,14 +226,14 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
                     const current = catOf(id);
                     return (
                       <tr key={id} className="border-t border-line transition-colors hover:bg-surface-2/60">
-                        <td className="px-3 py-1.5">
+                        <td className="w-full max-w-0 px-3 py-1.5">
                           <Link href={teamHref(id)} className="flex items-center gap-2 hover:text-primary">
                             {flags[id]}
-                            {name(id)}
+                            <span className="truncate">{name(id)}</span>
                           </Link>
                         </td>
                         {CATS.map(({ cat }) => (
-                          <td key={cat} className="px-2 py-1.5 text-right font-mono text-xs tabular-nums text-muted">
+                          <td key={cat} className="hidden px-2 py-1.5 text-right font-mono text-xs tabular-nums text-muted sm:table-cell">
                             {pct(chance(cat, id))}
                           </td>
                         ))}
@@ -250,12 +250,14 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
                                   aria-pressed={active}
                                   title={active ? `Remove from ${label}` : full ? `${label} is full: remove a team first` : `Pick ${label}`}
                                   className={cn(
-                                    "w-10 rounded-game border px-1 py-0.5 font-mono text-[11px] transition-[color,background-color,transform] active:scale-90",
+                                    "w-11 rounded-game border px-1 py-1 font-mono text-[11px] leading-tight transition-[color,background-color,transform] active:scale-90 sm:w-10 sm:py-0.5",
                                     active ? "border-primary bg-primary text-primary-fg" : "border-line text-muted hover:text-fg",
-                                    "disabled:cursor-not-allowed disabled:opacity-30",
+                                    "disabled:cursor-not-allowed disabled:opacity-40",
                                   )}
                                 >
                                   {short}
+                                  {/* Phones: the % columns are hidden, so each button carries its chance */}
+                                  <span className="block text-[9px] opacity-70 sm:hidden">{pct(chance(cat, id))}</span>
                                 </button>
                               );
                             })}

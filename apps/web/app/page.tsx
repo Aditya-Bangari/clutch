@@ -26,25 +26,25 @@ export default function Home() {
           <p className="mt-4 max-w-xl text-lg text-muted">
             Build smarter Pick&apos;Ems with an AI scout that reads the data for you. By players, for players.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
             <Link
               href="/builder"
-              className="inline-flex items-center gap-2 rounded-game bg-primary px-4 py-2.5 font-display text-sm font-semibold tracking-wide text-primary-fg transition-[filter,transform] hover:brightness-110 active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 rounded-game bg-primary px-4 py-2.5 font-display text-sm font-semibold tracking-wide text-primary-fg transition-[filter,transform] hover:brightness-110 active:scale-[0.98]"
             >
               Build your Pick&apos;Em <span aria-hidden>→</span>
             </Link>
             <Link
               href="/major"
-              className="inline-flex items-center gap-2 rounded-game border border-line bg-surface/70 px-4 py-2.5 font-display text-sm font-semibold tracking-wide transition-colors hover:border-primary/60"
+              className="inline-flex items-center justify-center gap-2 rounded-game border border-line bg-surface/70 px-4 py-2.5 font-display text-sm font-semibold tracking-wide transition-colors hover:border-primary/60"
             >
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none" aria-hidden />
               Live: Founder vs Clutch at the Major
             </Link>
             <Link
-              href="/cs2"
-              className="inline-flex items-center gap-2 rounded-game border border-line bg-surface/70 px-4 py-2.5 font-display text-sm font-semibold tracking-wide transition-colors hover:border-primary/60"
+              href="/cs2/scout"
+              className="inline-flex items-center justify-center gap-2 rounded-game border border-line bg-surface/70 px-4 py-2.5 font-display text-sm font-semibold tracking-wide transition-colors hover:border-primary/60"
             >
-              Team rankings
+              Ask the AI scout
             </Link>
           </div>
         </header>
