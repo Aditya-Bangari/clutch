@@ -1,7 +1,7 @@
 import type { Game } from "@clutch/agent";
 import { Crosshair, Crown, Zap, type LucideIcon } from "lucide-react";
 import type { StaticImageData } from "next/image";
-import ak47Hero from "@/assets/hero/ak47-v6.png";
+import ak47Hero from "@/assets/hero/ak47-v7-gold.png";
 
 export type GameStatus = "live" | "soon" | "later";
 
@@ -25,7 +25,7 @@ export const GAMES: GameEntry[] = [
     tagline: "Swiss-stage pick'ems, team form and win probability.",
     icon: Crosshair,
     href: "/cs2",
-    hero: { src: ak47Hero, alt: "Gold and walnut rifle with engraved panels" },
+    hero: { src: ak47Hero, alt: "Gold and walnut AK-pattern rifle" },
   },
   {
     id: "dota2",
