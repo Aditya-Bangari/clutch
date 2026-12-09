@@ -10,6 +10,7 @@ import { AutoRefresh } from "@/components/auto-refresh";
 import { Footer } from "@/components/footer";
 import { Bracket, Goals, LockedBadge, type BracketData } from "@/components/major/bracket";
 import { PickerTabs } from "@/components/major/picker-tabs";
+import { teamHref } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: `${EVENT.name} · Founder vs Clutch` };
@@ -158,7 +159,11 @@ async function Results() {
                 );
                 return (
                   <tr key={t.teamId} className={cn("border-t border-line", out && "text-muted line-through")}>
-                    <td className="py-1.5">{t.name}</td>
+                    <td className="py-1.5">
+                      <Link href={teamHref(t.teamId)} className="hover:text-primary">
+                        {t.name}
+                      </Link>
+                    </td>
                     {t.reach.map((p, i) => (
                       <td key={i} className="py-1.5 text-right font-mono tabular-nums">
                         {Math.round(p * 100)}%

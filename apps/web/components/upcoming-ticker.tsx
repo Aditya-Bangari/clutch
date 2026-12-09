@@ -1,6 +1,8 @@
 import { createDataSource, runGetUpcomingMatches, type UpcomingMatchesResult } from "@clutch/agent";
 import { cacheLife } from "next/cache";
+import Link from "next/link";
 import { Marquee } from "@/components/ui/marquee";
+import { teamHref } from "@/lib/links";
 
 /**
  * Cached for an hour on the server: one PandaScore request per hour serves
@@ -32,7 +34,7 @@ export async function UpcomingTicker() {
     <section
       data-game="cs2"
       aria-label="Upcoming CS2 matches"
-      className="overflow-hidden rounded-game border border-line bg-surface/60 backdrop-blur-sm"
+      className="hud overflow-hidden border border-line bg-surface/60 backdrop-blur-sm"
     >
       <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
         <span className="whitespace-nowrap">
@@ -52,9 +54,9 @@ export async function UpcomingTicker() {
           // marquee loops gets one too.
           <div key={m.id} className="flex shrink-0 items-center gap-3 whitespace-nowrap text-sm">
             <span className="font-mono text-xs text-primary">{time.format(new Date(m.startsAt))}</span>
-            <span className="font-semibold text-fg">{m.teamA.name}</span>
+            <TeamName id={m.teamA.id} name={m.teamA.name} />
             <span className="font-mono text-xs text-muted">vs</span>
-            <span className="font-semibold text-fg">{m.teamB.name}</span>
+            <TeamName id={m.teamB.id} name={m.teamB.name} />
             <span className="text-xs text-muted">
               Bo{m.bestOf} · {m.tournament.name.split(" — ")[0]}
             </span>
@@ -63,5 +65,16 @@ export async function UpcomingTicker() {
         ))}
       </Marquee>
     </section>
+  );
+}
+
+/** Real (PandaScore) teams link to their page; sample-data teams don't have one. */
+function TeamName({ id, name }: { id: string; name: string }) {
+  return id.startsWith("ps-") ? (
+    <Link href={teamHref(id)} className="font-semibold text-fg hover:text-primary">
+      {name}
+    </Link>
+  ) : (
+    <span className="font-semibold text-fg">{name}</span>
   );
 }

@@ -17,7 +17,8 @@ export function GameCard({ game, featured = false }: { game: GameEntry; featured
     <div
       data-game={game.id}
       className={[
-        "group relative flex h-full flex-col overflow-hidden rounded-game border border-line bg-surface p-6 transition",
+        "group relative flex h-full flex-col overflow-hidden border border-line bg-surface p-6 transition",
+        game.id === "cs2" ? "hud" : "rounded-game",
         clickable ? "hover:-translate-y-0.5 hover:border-primary" : "opacity-60",
         featured ? "min-h-96" : "min-h-64",
       ].join(" ")}

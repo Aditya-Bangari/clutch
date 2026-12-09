@@ -17,6 +17,8 @@ import {
   type SwissEventSnapshot,
   type SwissPickSet,
 } from "@clutch/engine";
+import Link from "next/link";
+import { teamHref } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { CountUp } from "@/components/count-up";
 
@@ -225,10 +227,10 @@ export function SwissBuilder({ snapshot, flags }: { snapshot: SwissEventSnapshot
                     return (
                       <tr key={id} className="border-t border-line transition-colors hover:bg-surface-2/60">
                         <td className="px-3 py-1.5">
-                          <span className="flex items-center gap-2">
+                          <Link href={teamHref(id)} className="flex items-center gap-2 hover:text-primary">
                             {flags[id]}
                             {name(id)}
-                          </span>
+                          </Link>
                         </td>
                         {CATS.map(({ cat }) => (
                           <td key={cat} className="px-2 py-1.5 text-right font-mono text-xs tabular-nums text-muted">

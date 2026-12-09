@@ -26,3 +26,4 @@ export {
   type ClutchUIMessage,
 } from "./agent";
 export { getTournamentMatches, toLiveMatch } from "./data/pandascore/tournament";
+export { getTeamProfile, type Player, type TeamProfile } from "./data/pandascore/team-profile";

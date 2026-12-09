@@ -53,6 +53,18 @@ export const RawMatchSchema = z.object({
   serie: RawSerieSchema.nullish(),
   tournament: RawTournamentSchema.omit({ league: true, serie: true }),
   videogame_title: z.object({ name: z.string().nullish(), slug: z.string().nullish() }).nullish(),
+  /** Maps in the series: who won and how long it took (the map name is not on the free plan). */
+  games: z
+    .array(
+      z.object({
+        position: z.number().nullish(),
+        status: z.string().nullish(),
+        length: z.number().nullish(),
+        forfeit: z.boolean().nullish(),
+        winner: z.object({ id: z.number().nullish() }).nullish(),
+      }),
+    )
+    .default([]),
 });
 export type RawMatch = z.infer<typeof RawMatchSchema>;
 
@@ -68,3 +80,21 @@ export function lenientList<T>(item: z.ZodType<T>) {
     }),
   );
 }
+
+export const RawPlayerSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  first_name: z.string().nullish(),
+  last_name: z.string().nullish(),
+  nationality: z.string().nullish(),
+  age: z.number().nullish(),
+  role: z.string().nullish(),
+  active: z.boolean().nullish(),
+  image_url: z.string().nullish(),
+});
+export type RawPlayer = z.infer<typeof RawPlayerSchema>;
+
+/** GET /teams/{id}: team + current roster. */
+export const RawTeamProfileSchema = RawTeamSchema.extend({
+  players: lenientList(RawPlayerSchema).default([]),
+});

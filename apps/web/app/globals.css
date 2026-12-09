@@ -126,6 +126,11 @@ body {
   [data-game="cs2"] .hud {
     corner-shape: bevel;
   }
+  /* Other games nested inside a CS2 page (e.g. home cards) keep round corners */
+  [data-game]:not([data-game="cs2"]).rounded-game,
+  [data-game]:not([data-game="cs2"]) .rounded-game {
+    corner-shape: round;
+  }
 }
 
 .hud {

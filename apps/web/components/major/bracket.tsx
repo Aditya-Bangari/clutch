@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Check, Lock, Trophy, X } from "lucide-react";
+import Link from "next/link";
 import { Flag } from "@/components/flag";
+import { teamHref } from "@/lib/links";
 import type { GradedPick, GradedPicker, LiveMatch, LiveTeam, PickStatus } from "@clutch/engine";
 import { cn } from "@/lib/utils";
 
@@ -40,7 +42,9 @@ function TeamBox({ team, match, odds }: { team: LiveTeam; match?: LiveMatch; odd
       )}
     >
       <Flag code={team.country} dim={lost} />
-      <span className={cn("flex-1 truncate text-sm", won && "font-semibold")}>{team.name}</span>
+      <Link href={teamHref(team.id)} className={cn("flex-1 truncate text-sm hover:text-primary", won && "font-semibold")}>
+        {team.name}
+      </Link>
       {odds !== undefined && (
         <span className="font-mono text-[11px] text-muted tabular-nums" title="Clutch's locked win probability">
           {Math.round(odds * 100)}%
