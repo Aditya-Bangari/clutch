@@ -39,7 +39,8 @@
   --secondary: #5b9bd5;
   --primary-fg: #14100a;
   --accent: #34d399;
-  --radius: 2px;
+  --radius: 3px;
+  --cut: 12px;
   --title: var(--font-oxanium);
   --display: var(--font-chakra);
 }
@@ -111,6 +112,141 @@
 body {
   background: var(--bg);
   color: var(--fg);
+}
+
+/* ───────────── Design language: HUD (founder pick 2026-12-09) ─────────────
+ * 1. Corners: chamfered, not rounded. Small elements get a tiny bevel on all
+ *    corners; panels (.hud) get a big cut top-left + bottom-right and corner ticks.
+ * 2. Background: faint tactical grid + film noise + a soft amber glow on top.
+ * 3. Motion: panels slide in, numbers count up, results pop in on reveal.
+ *    Everything turns off with prefers-reduced-motion.
+ */
+@supports (corner-shape: bevel) {
+  [data-game="cs2"] .rounded-game,
+  [data-game="cs2"] .hud {
+    corner-shape: bevel;
+  }
+}
+
+.hud {
+  position: relative;
+  border-radius: var(--cut, 0px) var(--radius) var(--cut, 0px) var(--radius);
+  animation: hud-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+/* Corner ticks on the two square corners */
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  border-color: color-mix(in oklab, var(--primary) 75%, transparent);
+  border-style: solid;
+  border-width: 0;
+}
+.hud::before {
+  top: -1px;
+  right: -1px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+.hud::after {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+/* Browsers without corner-shape: cut the corners with clip-path instead */
+@supports not (corner-shape: bevel) {
+  .hud {
+    border-radius: var(--radius);
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  }
+}
+
+/* Section label: mono caps with a small primary marker */
+.hud-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-jbmono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.hud-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+/* Page background: grid + noise + top glow */
+.hud-bg {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -5%, color-mix(in oklab, var(--primary) 9%, transparent), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(to right, color-mix(in oklab, var(--border) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 40%, transparent) 1px, transparent 1px);
+  background-size: auto, 160px 160px, 32px 32px, 32px 32px;
+  background-attachment: fixed;
+}
+
+@keyframes hud-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: brightness(1.6);
+  }
+}
+@keyframes hud-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+@keyframes hud-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.hud-pop {
+  animation: hud-pop 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+/* One-shot light sweep across a panel (e.g. on reveal) */
+.hud-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hud-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--primary) 22%, transparent) 50%, transparent 70%);
+  animation: hud-sweep 0.9s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud,
+  .hud-pop,
+  .hud-sweep::after {
+    animation: none;
+  }
 }
 
 /* Faint tactical grid, used on CS2 surfaces */

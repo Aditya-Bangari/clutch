@@ -16,7 +16,7 @@ export default function BuilderPage() {
   // never downloads the whole flag set.
   const flags = Object.fromEntries(snapshot.teams.map((t) => [t.id, <Flag key={t.id} code={t.country} />]));
   return (
-    <main data-game="cs2" className="flex min-h-full flex-1 flex-col bg-bg text-fg">
+    <main data-game="cs2" className="hud-bg flex min-h-full flex-1 flex-col text-fg">
       <div className="mx-auto w-full max-w-6xl flex-1 px-4 pt-10 sm:pt-14">
         <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
           <ArrowLeft className="h-4 w-4" aria-hidden /> Home

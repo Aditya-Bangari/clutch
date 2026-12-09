@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CountUp } from "@/components/count-up";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
@@ -32,7 +33,7 @@ const utcTime = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-d
 
 export default function MajorPage() {
   return (
-    <main data-game="cs2" className="flex min-h-full flex-1 flex-col bg-bg text-fg">
+    <main data-game="cs2" className="hud-bg flex min-h-full flex-1 flex-col text-fg">
       <div className="mx-auto w-full max-w-7xl flex-1 px-4 pt-10 sm:pt-14">
         <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
           <ArrowLeft className="h-4 w-4" aria-hidden /> Home
@@ -107,13 +108,13 @@ async function Results() {
       </div>
 
       {/* Head to head */}
-      <div className="mt-3 flex items-center justify-center gap-6 rounded-game border border-line bg-surface py-4">
+      <div className="hud mt-3 flex items-center justify-center gap-6 border border-line bg-surface py-4">
         {[clutch!, founder!].map((g, i) => (
           <div key={g.id} className={cn("flex items-center gap-3", i === 1 && "flex-row-reverse")}>
             <span className={cn("font-display text-lg font-bold", lead?.id === g.id ? "text-primary" : "text-fg")}>
               {g.label}
             </span>
-            <span className="font-stat text-4xl font-bold tabular-nums">{g.correct}</span>
+            <span className="font-stat text-4xl font-bold tabular-nums"><CountUp value={g.correct} duration={900} /></span>
           </div>
         )).reduce<React.ReactNode[]>((acc, el, i) => (i ? [...acc, <span key="dash" className="text-2xl text-muted">–</span>, el] : [el]), [])}
       </div>
@@ -126,7 +127,7 @@ async function Results() {
             panel: (
               <div className="mt-4 grid gap-6 min-[1300px]:grid-cols-[16rem_1fr]">
                 <Goals picker={g} />
-                <div className="min-w-0 rounded-game border border-line bg-surface/40 p-4">
+                <div className="hud min-w-0 border border-line bg-surface/40 p-4">
                   <Bracket picker={g} data={data} />
                   <div className="mt-2 flex justify-end">
                     <LockedBadge date="Dec 8" />
@@ -139,8 +140,8 @@ async function Results() {
       </section>
 
       <section className="mt-10 grid gap-4 lg:grid-cols-[3fr_2fr]">
-        <div className="rounded-game border border-line bg-surface p-4">
-          <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-muted">Clutch&apos;s locked odds</h2>
+        <div className="hud border border-line bg-surface p-4">
+          <h2 className="hud-label">Clutch&apos;s locked win probabilities</h2>
           <table className="mt-3 w-full text-sm">
             <thead className="text-left font-mono text-[10px] uppercase tracking-widest text-muted">
               <tr>
@@ -173,8 +174,8 @@ async function Results() {
             not betting odds.
           </p>
         </div>
-        <div className="rounded-game border border-line bg-surface p-4 text-sm">
-          <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-muted">Main stage replay</h2>
+        <div className="hud border border-line bg-surface p-4 text-sm">
+          <h2 className="hud-label">Main stage replay</h2>
           <p className="mt-3 font-stat text-3xl font-bold tabular-nums">
             {EVENT.mainStageReplay.correct}/{EVENT.mainStageReplay.of}
           </p>

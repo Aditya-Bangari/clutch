@@ -158,7 +158,7 @@ export function Goals({ picker }: { picker: GradedPicker }) {
   const open = picker.goals.filter((g) => !g.met && !g.dead);
   const nextNeed = open.length ? Math.min(...open.map((g) => g.need - g.correct)) : 0;
   return (
-    <div className="rounded-game border border-line bg-surface">
+    <div className="hud border border-line bg-surface">
       <div className="flex items-center gap-3 border-b border-line p-4">
         <div className="grid h-12 w-12 place-items-center rounded-full border border-primary/50 bg-primary/10">
           <Trophy className="h-5 w-5 text-primary" aria-hidden />

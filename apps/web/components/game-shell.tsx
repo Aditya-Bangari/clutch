@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import type { Game } from "@clutch/agent";
 import { getGame, STATUS_LABEL } from "@/lib/games";
+import { cn } from "@/lib/utils";
 
 /** Wraps a game hub in that game's theme with a shared top bar. */
 export function GameShell({ game, children }: { game: Game; children: React.ReactNode }) {
@@ -9,7 +10,7 @@ export function GameShell({ game, children }: { game: Game; children: React.Reac
   const Icon = entry.icon;
 
   return (
-    <div data-game={game} className="flex min-h-full flex-1 flex-col bg-bg text-fg">
+    <div data-game={game} className={cn("flex min-h-full flex-1 flex-col text-fg", game === "cs2" ? "hud-bg" : "bg-bg")}>
       <header className="sticky top-0 z-10 border-b border-line bg-bg/85 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-3xl items-center gap-4 px-4">
           <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
