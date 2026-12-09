@@ -4,6 +4,22 @@ An AI co-pilot for CS2 Pick'Ems: a backtested Elo prediction engine and Swiss-st
 
 Free-to-play Pick'Ems only. **No betting, ever.**
 
+**Live:** https://clutch-mauve-theta.vercel.app
+
+![FURIA team page: Clutch rank, rating, last 10, records and rating history](.github/screenshots/desktop-team-furia.png)
+
+| Pick'Em Builder | Home |
+| --- | --- |
+| ![Pick'Em Builder for PGL Major Singapore 2026](.github/screenshots/desktop-builder.png) | ![Clutch home page](.github/screenshots/desktop-home.png) |
+
+<p align="center">
+  <img src=".github/screenshots/mobile-team-furia.png" width="250" alt="FURIA team page on a phone" />
+  &nbsp;
+  <img src=".github/screenshots/mobile-builder.png" width="250" alt="Pick'Em Builder on a phone" />
+  &nbsp;
+  <img src=".github/screenshots/mobile-home.png" width="250" alt="Home page on a phone" />
+</p>
+
 ## What's in it
 
 - **Scout agent** (`/cs2/scout`): Claude via the Vercel AI SDK, in a tool-calling loop. Ask "build me a spicy Pick'Em but keep Vitality safe" and it calls the simulator with your locks, then explains the trade-off. Six tools: Pick'Em builder, win probability, team scout, rankings, recent results, schedule. Every number comes from a tool, and the UI shows each tool call and its result as a card.

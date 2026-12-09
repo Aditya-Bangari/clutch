@@ -19,3 +19,9 @@ assets/3d/**/*.blend1
 
 .vercel
 .env*
+
+# Private working docs: stay local, never pushed
+CLAUDE.md
+AGENTS.md
+docs/BRIEF.md
+docs/ROADMAP.md
