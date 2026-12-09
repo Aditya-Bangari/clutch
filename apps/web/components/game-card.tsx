@@ -40,15 +40,6 @@ export function GameCard({ game, featured = false }: { game: GameEntry; featured
           className="motion-reduce:hidden"
         />
       )}
-      {featured && game.hero && (
-        <Image
-          src={game.hero.src}
-          alt={game.hero.alt}
-          preload
-          sizes="(min-width: 768px) 560px, 90vw"
-          className="pointer-events-none absolute right-[4%] top-24 w-[80%] -rotate-3 drop-shadow-[0_24px_40px_rgba(0,0,0,0.6)] transition duration-500 group-hover:-translate-y-1 group-hover:-rotate-1 group-hover:scale-[1.03] max-md:right-[2%] max-md:top-20 max-md:w-[96%]"
-        />
-      )}
       {featured && !game.hero && (
         // Placeholder until the game has hero art
         <Icon
@@ -73,7 +64,20 @@ export function GameCard({ game, featured = false }: { game: GameEntry; featured
         </span>
       </div>
 
-      <div className="relative mt-auto pt-10">
+      {featured && game.hero && (
+        // In the flow, not absolutely placed: it centres itself in whatever height the card gets
+        <div className="relative flex flex-1 items-center justify-center py-6">
+          <Image
+            src={game.hero.src}
+            alt={game.hero.alt}
+            preload
+            sizes="(min-width: 768px) 620px, 95vw"
+            className="pointer-events-none w-[96%] -rotate-3 drop-shadow-[0_24px_40px_rgba(0,0,0,0.6)] transition duration-500 group-hover:-translate-y-1 group-hover:-rotate-1 group-hover:scale-[1.03]"
+          />
+        </div>
+      )}
+
+      <div className={featured && game.hero ? "relative" : "relative mt-auto pt-10"}>
         <h2 className={`font-display font-bold tracking-wide text-fg ${featured ? "text-5xl" : "text-3xl"}`}>
           {game.name}
         </h2>
