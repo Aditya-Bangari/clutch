@@ -234,7 +234,15 @@ export function buildRiskBrackets(o: SwissOutcomes): Record<RiskLevel, SwissPick
 export function optimizeSwissPicks(
   o: SwissOutcomes,
   goal: RiskGoal,
-  opts: { reference?: SwissPickSet; minBold?: number; maxIter?: number } = {},
+  opts: {
+    reference?: SwissPickSet;
+    minBold?: number;
+    maxIter?: number;
+    /** Picks that must stay as given (the user's locks). */
+    fixed?: readonly { cat: SwissCategory; teamId: string }[];
+    /** Picks that must not be made; no `cat` = don't pick the team at all. */
+    banned?: readonly { cat?: SwissCategory; teamId: string }[];
+  } = {},
 ): SwissPickSet {
   const maxIter = opts.maxIter ?? 100;
   const minBold = opts.minBold ?? 0;
@@ -255,18 +263,36 @@ export function optimizeSwissPicks(
   ) as Record<SwissCategory, Uint8Array[]>;
   const prob = (cat: SwissCategory, t: number) => hit[cat][t]!.reduce((s, v) => s + v, 0) / runs;
 
-  // Greedy start: 0-3 and 3-0 first (scarcest), then advance
-  const slots: { cat: SwissCategory; team: number }[] = [];
+  const idx = new Map(o.teams.map((t, i) => [t, i]));
+  const indexOf = (id: string) => {
+    const t = idx.get(id);
+    if (t === undefined) throw new Error(`unknown team ${id}`);
+    return t;
+  };
+  const bannedSet = new Set((opts.banned ?? []).flatMap((b) => (b.cat ? [`${b.cat}|${indexOf(b.teamId)}`] : cats.map((c) => `${c}|${indexOf(b.teamId)}`))));
+  const canPlace = (cat: SwissCategory, t: number) => !bannedSet.has(`${cat}|${t}`);
+
+  // Locked picks first, then a greedy start: 0-3 and 3-0 (scarcest), then advance
+  const slots: { cat: SwissCategory; team: number; pinned?: boolean }[] = [];
   const used = new Set<number>();
+  for (const f of opts.fixed ?? []) {
+    const t = indexOf(f.teamId);
+    if (used.has(t)) throw new Error(`${f.teamId} is locked into two categories`);
+    if (!canPlace(f.cat, t)) throw new Error(`${f.teamId} is both locked and banned in ${f.cat}`);
+    slots.push({ cat: f.cat, team: t, pinned: true });
+    used.add(t);
+  }
   for (const cat of ["zeroThree", "threeZero", "advance"] as SwissCategory[]) {
-    const order = [...Array(n).keys()].filter((t) => !used.has(t)).sort((a, b) => prob(cat, b) - prob(cat, a));
-    for (const t of order.slice(0, SWISS_SLOTS[cat])) {
+    const free = SWISS_SLOTS[cat] - slots.filter((s) => s.cat === cat).length;
+    if (free < 0) throw new Error(`too many locked ${cat} picks (max ${SWISS_SLOTS[cat]})`);
+    const order = [...Array(n).keys()].filter((t) => !used.has(t) && canPlace(cat, t)).sort((a, b) => prob(cat, b) - prob(cat, a));
+    if (order.length < free) throw new Error(`not enough eligible teams for ${cat}`);
+    for (const t of order.slice(0, free)) {
       slots.push({ cat, team: t });
       used.add(t);
     }
   }
 
-  const idx = new Map(o.teams.map((t, i) => [t, i]));
   const ref = opts.reference;
   const refSets = ref
     ? (Object.fromEntries(cats.map((c) => [c, new Set(ref[c].map((t) => idx.get(t)!))])) as Record<SwissCategory, Set<number>>)
@@ -306,8 +332,9 @@ export function optimizeSwissPicks(
     // 1) Replace a slot's team with an unused team
     for (let i = 0; i < slots.length; i++) {
       const s = slots[i]!;
+      if (s.pinned) continue;
       for (let t = 0; t < n; t++) {
-        if (used.has(t)) continue;
+        if (used.has(t) || !canPlace(s.cat, t)) continue;
         if (refSets && !allowed(Number(isBold(s.cat, t)) - Number(isBold(s.cat, s.team)))) continue;
         const out = hit[s.cat][s.team]!;
         const inn = hit[s.cat][t]!;
@@ -328,7 +355,8 @@ export function optimizeSwissPicks(
       for (let j = i + 1; j < slots.length; j++) {
         const a = slots[i]!;
         const b = slots[j]!;
-        if (a.cat === b.cat) continue;
+        if (a.cat === b.cat || a.pinned || b.pinned) continue;
+        if (!canPlace(a.cat, b.team) || !canPlace(b.cat, a.team)) continue;
         const delta =
           Number(isBold(a.cat, b.team)) + Number(isBold(b.cat, a.team)) - Number(isBold(a.cat, a.team)) - Number(isBold(b.cat, b.team));
         if (refSets && !allowed(delta)) continue;

@@ -43,7 +43,7 @@ export default function TeamPage({ params }: PageProps<"/cs2/teams/[id]">) {
           <TeamView params={params} />
         </Suspense>
       </div>
-      <Footer />
+      <Footer note={<>Last 12 months of series, updated hourly. Clutch rating as of {day.format(new Date(RATINGS_AS_OF))}. Source: PandaScore</>} />
     </main>
   );
 }
@@ -299,11 +299,6 @@ async function TeamView({ params }: { params: PageProps<"/cs2/teams/[id]">["para
           </Panel>
         </aside>
       </div>
-
-      <p className="mt-8 text-xs text-muted">
-        Last 12 months of series, updated hourly. Clutch rating as of {day.format(new Date(RATINGS_AS_OF))}. Source:
-        PandaScore
-      </p>
     </>
   );
 }

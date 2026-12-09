@@ -1,25 +1,34 @@
 # Clutch
 
-AI co-pilot for esports Pick'Ems and fantasy. By players, for players. **No betting, ever.**
+An AI co-pilot for CS2 Pick'Ems: a backtested Elo prediction engine and Swiss-stage simulator, with an LLM agent that explains the picks. The model does the maths, the LLM never makes up numbers.
 
-Chat with Clutch about upcoming matches and it builds your pick'em with you: real data through tool calls, answers rendered as rich UI.
+Free-to-play Pick'Ems only. **No betting, ever.**
 
-> 🚧 POC in progress. See [docs/BRIEF.md](docs/BRIEF.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
+## What's in it
+
+- **Scout agent** (`/cs2/scout`): Claude via the Vercel AI SDK, in a tool-calling loop. Ask "build me a spicy Pick'Em but keep Vitality safe" and it calls the simulator with your locks, then explains the trade-off. Six tools: Pick'Em builder, win probability, team scout, rankings, recent results, schedule. Every number comes from a tool, and the UI shows each tool call and its result as a card.
+- **Prediction engine** (`packages/engine`): Elo over 24 months of CS2 series, backtested on a held-out window ([docs/BACKTEST.md](docs/BACKTEST.md)).
+- **Pick'Em Builder** (`/builder`): 10,000 Monte Carlo runs of a 16-team Swiss stage, an optimiser for safe/balanced/spicy brackets, locks and bans.
+- **Team pages and rankings** (`/cs2`, `/cs2/teams/[id]`): form, records, upsets against Clutch's own pre-match predictions, head-to-head, event placements.
+- **Live test** (`/major`): Clutch's locked picks against the founder's at the PGL Major.
 
 ## Structure
 
 ```
-apps/web          Next.js chat app (Vercel AI SDK, useChat)
-packages/agent    Agent, tools, prompts, Zod schemas, data sources
+apps/web          Next.js 16 app: pages, chat UI, tool-result cards
+packages/engine   Pure TS: Elo, backtest, Swiss simulator + optimiser, team stats, ratings
+packages/agent    AI SDK agent, tools, system prompt, data sources (PandaScore, seed)
 ```
 
 ## Run it
 
 ```bash
 pnpm install
-cp .env.example apps/web/.env.local   # add your ANTHROPIC_API_KEY
+cp .env.example apps/web/.env.local   # add PANDASCORE_TOKEN and ANTHROPIC_API_KEY
 pnpm dev                              # http://localhost:3000
 ```
+
+Without `ANTHROPIC_API_KEY` the chat runs in demo mode: the same tools, routed by simple rules, with no AI explanation.
 
 ```bash
 pnpm typecheck
@@ -27,4 +36,4 @@ pnpm test
 pnpm build
 ```
 
-Data is currently **fictional sample data** (`packages/agent/src/data/seed`). PandaScore comes next.
+Source: PandaScore. Clutch is a non-commercial fan project and is not affiliated with Valve.

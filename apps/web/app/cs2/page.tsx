@@ -91,12 +91,15 @@ export default function Cs2Hub() {
             </tbody>
           </table>
         </section>
-        <p className="mt-4 text-xs text-muted">
-          Clutch rating = our Elo model on 24 months of CS2 series, as of {day.format(new Date(RATINGS_AS_OF))}. Ranked
-          teams played 15+ rated series and one in the last 90 days. Source: PandaScore
-        </p>
       </div>
-      <Footer />
+      <Footer
+        note={
+          <>
+            Clutch rating = our Elo model on 24 months of CS2 series, as of {day.format(new Date(RATINGS_AS_OF))}. Ranked
+            teams played 15+ rated series and one in the last 90 days. Source: PandaScore
+          </>
+        }
+      />
     </GameShell>
   );
 }

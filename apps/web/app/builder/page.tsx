@@ -30,11 +30,8 @@ export default function BuilderPage() {
           </p>
         </header>
         <SwissBuilder snapshot={snapshot} flags={flags} />
-        <p className="mt-8 text-xs text-muted">
-          Model: {snapshot.model.replace(" (Source: PandaScore)", "")}. Source: PandaScore
-        </p>
       </div>
-      <Footer />
+      <Footer note={<>Model: {snapshot.model.replace(" (Source: PandaScore)", "")}. Source: PandaScore</>} />
     </main>
   );
 }

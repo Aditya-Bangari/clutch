@@ -64,4 +64,24 @@ describe("swiss builder", () => {
     expect(p.advance).toHaveLength(6);
     expect(new Set([...p.threeZero, ...p.zeroThree, ...p.advance]).size).toBe(10);
   });
+
+  it("respects locked and banned picks", () => {
+    const safe = optimizeSwissPicks(o, { kind: "expected" });
+    const p = optimizeSwissPicks(o, { kind: "expected" }, {
+      fixed: [{ cat: "zeroThree", teamId: "t0" }],
+      banned: [{ teamId: "t1" }, { cat: "advance", teamId: "t2" }],
+    });
+    expect(p.zeroThree).toContain("t0");
+    expect([...p.threeZero, ...p.zeroThree, ...p.advance]).not.toContain("t1");
+    expect(p.advance).not.toContain("t2");
+    expect(new Set([...p.threeZero, ...p.zeroThree, ...p.advance]).size).toBe(10);
+    // A silly lock costs expected score
+    expect(pickStats(p, o).expected).toBeLessThan(pickStats(safe, o).expected);
+  });
+
+  it("rejects impossible constraints", () => {
+    const g = { kind: "expected" } as const;
+    expect(() => optimizeSwissPicks(o, g, { fixed: ["t0", "t1", "t2"].map((teamId) => ({ cat: "threeZero" as const, teamId })) })).toThrow(/too many/);
+    expect(() => optimizeSwissPicks(o, g, { fixed: [{ cat: "advance", teamId: "nope" }] })).toThrow(/unknown team/);
+  });
 });

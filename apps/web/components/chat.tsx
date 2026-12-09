@@ -2,42 +2,12 @@
 
 import type { ClutchUIMessage } from "@clutch/agent";
 import { useChat } from "@ai-sdk/react";
-import { ArrowUp, Wrench } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { useState } from "react";
 import { describeChatError } from "@/lib/chat-error";
+import { ToolStep } from "@/components/scout/tool-cards";
 
-type ToolPart = Extract<ClutchUIMessage["parts"][number], { type: `tool-${string}` }>;
-
-const SOURCE_LABEL: Record<string, string> = {
-  pandascore: "Source: PandaScore",
-  seed: "sample data",
-};
-
-function ToolTrace({ part }: { part: ToolPart }) {
-  const name = part.type.slice("tool-".length);
-  let summary = "";
-  if (part.state === "output-available") {
-    const out = part.output;
-    const count = "matches" in out ? `${out.matches.length} matches` : `${out.results.length} results`;
-    summary = ` · ${count} · ${SOURCE_LABEL[out.source] ?? out.source}`;
-  }
-  return (
-    <details className="my-2 rounded-game border border-line bg-surface text-xs">
-      <summary className="flex cursor-pointer items-center gap-2 px-3 py-2 font-mono text-muted">
-        <Wrench className="h-3.5 w-3.5 text-primary" aria-hidden />
-        {name} · {part.state}
-        {summary}
-      </summary>
-      <pre className="overflow-x-auto px-3 pb-3 text-muted">
-        {part.state === "output-error"
-          ? part.errorText
-          : JSON.stringify(part.state === "output-available" ? part.output : part.input, null, 2)}
-      </pre>
-    </details>
-  );
-}
-
-export function Chat({ suggestions }: { suggestions: string[] }) {
+export function Chat({ suggestions, devMode }: { suggestions: string[]; devMode: boolean }) {
   const [input, setInput] = useState("");
   const { messages, sendMessage, status, error, regenerate } = useChat<ClutchUIMessage>();
   const busy = status === "submitted" || status === "streaming";
@@ -54,10 +24,18 @@ export function Chat({ suggestions }: { suggestions: string[] }) {
       <section className="flex flex-1 flex-col gap-4 pb-36 pt-8">
         {messages.length === 0 && (
           <div className="mt-6">
-            <h1 className="font-title text-3xl font-bold tracking-wide">What are we scouting?</h1>
-            <p className="mt-2 text-sm text-muted">
-              Ask about upcoming matches, teams and form. Pick&apos;Em builder lands soon.
+            <p className="hud-label">Scout · AI agent</p>
+            <h1 className="mt-3 font-title text-3xl font-bold tracking-wide sm:text-4xl">What are we scouting?</h1>
+            <p className="mt-2 max-w-xl text-sm text-muted">
+              Ask for win probabilities, team scouting or a full Pick&apos;Em, then change it in plain words. The agent calls
+              Clutch&apos;s engine for every number and explains what it found. It never makes a number up.
             </p>
+            {devMode && (
+              <p className="mt-3 max-w-xl rounded-game border border-line bg-surface px-3 py-2 text-xs text-muted">
+                Demo mode: no AI connected yet, so you&apos;ll see the raw tool results without the explanation. The
+                suggestions below work.
+              </p>
+            )}
             <div className="mt-6 flex flex-wrap gap-2">
               {suggestions.map((s) => (
                 <button
@@ -92,8 +70,11 @@ export function Chat({ suggestions }: { suggestions: string[] }) {
                   );
                 case "tool-getUpcomingMatches":
                 case "tool-getTeamResults":
-                  // Raw tool trace for now — real cards arrive on Day 5.
-                  return <ToolTrace key={key} part={part} />;
+                case "tool-getRankings":
+                case "tool-getWinProbability":
+                case "tool-getTeamProfile":
+                case "tool-buildPickEm":
+                  return <ToolStep key={key} part={part} />;
                 default:
                   return null;
               }
@@ -125,7 +106,7 @@ export function Chat({ suggestions }: { suggestions: string[] }) {
           <input
             value={input}
             onChange={(e) => setInput(e.currentTarget.value)}
-            placeholder="Ask about matches, teams, pick'ems…"
+            placeholder="Try: build me a spicy Pick'Em but keep Vitality safe"
             disabled={busy}
             className="flex-1 bg-transparent py-2 text-fg outline-none placeholder:text-muted"
           />

@@ -27,3 +27,7 @@ export {
 } from "./agent";
 export { getTournamentMatches, toLiveMatch } from "./data/pandascore/tournament";
 export { getTeamProfile, type Player, type TeamProfile } from "./data/pandascore/team-profile";
+export type { ClutchKnowledge } from "./knowledge";
+export { createRatingTools, runGetRankings, runGetWinProbability } from "./tools/ratings";
+export { createTeamProfileTool, runGetTeamProfile } from "./tools/team-profile";
+export { createBuildPickEmTool, runBuildPickEm } from "./tools/build-pickem";
